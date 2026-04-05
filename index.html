@@ -1,0 +1,3445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<title>From NIT Mizoram to Microsoft | Redesigned Deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#040814;
+    --bg-alt:#0b1020;
+    --surface:rgba(10,18,35,0.68);
+    --surface-strong:rgba(16,25,48,0.88);
+    --border:rgba(148,163,184,0.18);
+    --text:#e5eefc;
+    --text-soft:#b6c3dc;
+    --text-muted:#7f8ca8;
+    --white:#f8fbff;
+    --cyan:#67e8f9;
+    --blue:#60a5fa;
+    --violet:#8b5cf6;
+    --gold:#fbbf24;
+    --green:#34d399;
+    --rose:#fb7185;
+    --orange:#fb923c;
+    --shadow:0 30px 80px rgba(1,4,20,0.45);
+    --radius-xl:28px;
+    --radius-lg:20px;
+    --radius-md:16px;
+    --radius-sm:12px;
+    --ease:cubic-bezier(0.16,1,0.3,1);
+    --accent-global-1:var(--cyan);
+    --accent-global-2:var(--violet);
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html{font-size:16px;scroll-behavior:smooth}
+  body{
+    margin:0;
+    min-height:100svh;
+    overflow:hidden;
+    color:var(--text);
+    font-family:"Inter",sans-serif;
+    background:
+      radial-gradient(circle at 12% 16%, rgba(96,165,250,0.22), transparent 24%),
+      radial-gradient(circle at 84% 12%, rgba(139,92,246,0.18), transparent 24%),
+      radial-gradient(circle at 52% 76%, rgba(52,211,153,0.12), transparent 28%),
+      linear-gradient(180deg, #07101f 0%, #030712 55%, #040814 100%);
+    -webkit-font-smoothing:antialiased;
+    position:relative;
+  }
+
+  ::selection{background:rgba(103,232,249,0.25)}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit}
+
+  .ambient,
+  .grid-layer,
+  .noise-layer{
+    position:fixed;
+    pointer-events:none;
+    z-index:0;
+  }
+
+  .ambient{
+    border-radius:999px;
+    filter:blur(120px);
+    opacity:0.65;
+    animation:drift 18s ease-in-out infinite alternate;
+  }
+
+  .ambient--one{
+    width:40rem;
+    height:40rem;
+    top:-8rem;
+    left:-10rem;
+    background:rgba(96,165,250,0.22);
+  }
+
+  .ambient--two{
+    width:34rem;
+    height:34rem;
+    right:-7rem;
+    bottom:-9rem;
+    background:rgba(139,92,246,0.22);
+    animation-duration:24s;
+  }
+
+  .ambient--three{
+    width:28rem;
+    height:28rem;
+    top:36%;
+    left:47%;
+    background:rgba(52,211,153,0.14);
+    animation-duration:20s;
+  }
+
+  .grid-layer,
+  .noise-layer{
+    inset:0;
+  }
+
+  .grid-layer{
+    background-image:
+      linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(circle at center, black 32%, transparent 88%);
+    opacity:0.15;
+  }
+
+  .noise-layer{
+    background:
+      radial-gradient(circle at 20% 20%, rgba(255,255,255,0.05), transparent 24%),
+      radial-gradient(circle at 78% 14%, rgba(255,255,255,0.035), transparent 18%),
+      radial-gradient(circle at 54% 82%, rgba(255,255,255,0.03), transparent 24%);
+    mix-blend-mode:screen;
+    opacity:0.45;
+  }
+
+  .progress{
+    position:fixed;
+    top:0;
+    left:0;
+    right:0;
+    height:6px;
+    background:rgba(255,255,255,0.06);
+    z-index:50;
+    box-shadow:inset 0 -1px 0 rgba(255,255,255,0.06);
+  }
+
+  .progress__bar{
+    display:block;
+    position:relative;
+    width:0;
+    height:100%;
+    border-radius:999px;
+    background:linear-gradient(90deg, var(--accent-global-1), var(--accent-global-2), var(--gold));
+    box-shadow:0 0 24px rgba(103,232,249,0.42);
+    transition:width 0.55s var(--ease);
+  }
+
+  .progress__bar::after{
+    content:"";
+    position:absolute;
+    top:50%;
+    right:0;
+    width:1rem;
+    height:1rem;
+    border-radius:50%;
+    transform:translate(38%,-50%);
+    background:radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.24) 45%, transparent 72%);
+    filter:blur(2px);
+  }
+
+  .hud{
+    position:fixed;
+    top:1.1rem;
+    left:1.3rem;
+    right:1.3rem;
+    z-index:40;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:1rem;
+    pointer-events:none;
+  }
+
+  .brand,
+  .hud__button{
+    pointer-events:auto;
+  }
+
+  .brand{
+    display:inline-flex;
+    align-items:center;
+    gap:0.75rem;
+    padding:0.7rem 1rem;
+    border-radius:999px;
+    background:rgba(10,18,35,0.45);
+    border:1px solid rgba(148,163,184,0.18);
+    backdrop-filter:blur(18px);
+  }
+
+  .brand__dot{
+    width:0.6rem;
+    height:0.6rem;
+    border-radius:50%;
+    background:linear-gradient(135deg, var(--cyan), var(--violet));
+    box-shadow:0 0 16px rgba(103,232,249,0.6);
+  }
+
+  .brand__copy{
+    display:flex;
+    flex-direction:column;
+    gap:0.08rem;
+  }
+
+  .brand__kicker{
+    font-family:"JetBrains Mono",monospace;
+    font-size:0.68rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--text-muted);
+  }
+
+  .brand__title{
+    font-size:0.93rem;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+
+  .hud__actions{
+    display:flex;
+    align-items:center;
+    gap:0.75rem;
+  }
+
+  .hud__button{
+    padding:0.7rem 0.95rem;
+    border:none;
+    border-radius:999px;
+    color:var(--text-soft);
+    cursor:pointer;
+    background:rgba(10,18,35,0.52);
+    border:1px solid rgba(148,163,184,0.18);
+    backdrop-filter:blur(18px);
+    transition:transform 0.3s var(--ease), border-color 0.3s ease, background 0.3s ease, color 0.3s ease;
+  }
+
+  .hud__button:hover,
+  .hud__button:focus-visible{
+    outline:none;
+    transform:translateY(-2px);
+    border-color:rgba(103,232,249,0.4);
+    background:rgba(10,18,35,0.74);
+    color:var(--white);
+  }
+
+  .rail{
+    position:fixed;
+    top:50%;
+    right:1.2rem;
+    transform:translateY(-50%);
+    display:flex;
+    flex-direction:column;
+    gap:0.55rem;
+    z-index:40;
+  }
+
+  .rail__button{
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:flex-end;
+    gap:0.85rem;
+    border:none;
+    padding:0;
+    color:inherit;
+    cursor:pointer;
+    background:none;
+    text-align:right;
+  }
+
+  .rail__label{
+    font-family:"JetBrains Mono",monospace;
+    font-size:0.68rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--text-muted);
+    opacity:0;
+    transform:translateX(0.35rem);
+    transition:opacity 0.25s ease, transform 0.25s ease, color 0.25s ease;
+  }
+
+  .rail__dot{
+    width:0.72rem;
+    height:0.72rem;
+    border-radius:50%;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.25);
+    transition:transform 0.35s var(--ease), background 0.3s ease, border-color 0.3s ease, box-shadow 0.35s ease;
+  }
+
+  .rail__button:hover .rail__label,
+  .rail__button.is-active .rail__label{
+    opacity:1;
+    transform:translateX(0);
+    color:var(--text-soft);
+  }
+
+  .rail__button:hover .rail__dot,
+  .rail__button.is-active .rail__dot{
+    transform:scale(1.18);
+    background:var(--accent, var(--cyan));
+    border-color:transparent;
+    box-shadow:0 0 0 0.38rem rgba(103,232,249,0.14), 0 0 18px rgba(103,232,249,0.55);
+  }
+
+  .shortcut-bar{
+    position:fixed;
+    left:1.45rem;
+    bottom:1.35rem;
+    z-index:40;
+    display:flex;
+    align-items:center;
+    gap:0.65rem;
+    padding:0.65rem 0.95rem;
+    border-radius:999px;
+    background:rgba(10,18,35,0.45);
+    border:1px solid rgba(148,163,184,0.16);
+    backdrop-filter:blur(16px);
+    font-family:"JetBrains Mono",monospace;
+    font-size:0.72rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--text-muted);
+  }
+
+  .shortcut-bar kbd{
+    font:inherit;
+    color:var(--white);
+    padding:0.18rem 0.4rem;
+    border-radius:0.45rem;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.12);
+  }
+
+  .slide-count{
+    position:fixed;
+    right:1.45rem;
+    bottom:1.35rem;
+    z-index:40;
+    width:min(20rem, calc(100vw - 2.9rem));
+    display:grid;
+    gap:0.72rem;
+    padding:1rem;
+    border-radius:24px;
+    background:rgba(10,18,35,0.58);
+    border:1px solid rgba(148,163,184,0.18);
+    backdrop-filter:blur(20px);
+    box-shadow:0 20px 50px rgba(1,4,20,0.28);
+    color:var(--text-soft);
+  }
+
+  .slide-count__top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:1rem;
+  }
+
+  .slide-count__label{
+    font-family:"JetBrains Mono",monospace;
+    font-size:0.68rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--text-muted);
+  }
+
+  .slide-count__percent{
+    font-family:"Space Grotesk",sans-serif;
+    font-size:1.55rem;
+    line-height:1;
+    letter-spacing:-0.05em;
+    color:var(--white);
+    font-variant-numeric:tabular-nums;
+  }
+
+  .slide-count__title{
+    min-width:0;
+    font-size:1rem;
+    font-weight:700;
+    letter-spacing:-0.02em;
+    color:var(--white);
+  }
+
+  .slide-count__meta{
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    gap:0.9rem;
+  }
+
+  .slide-count__counter{
+    display:flex;
+    align-items:baseline;
+    gap:0.35rem;
+    font-family:"JetBrains Mono",monospace;
+    font-size:0.82rem;
+    letter-spacing:0.1em;
+  }
+
+  .slide-count__current{
+    font-size:1.05rem;
+    color:var(--white);
+    font-variant-numeric:tabular-nums;
+  }
+
+  .slide-count__muted,
+  .slide-count__total{
+    color:var(--text-muted);
+  }
+
+  .slide-count__chapter{
+    min-width:0;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+    text-align:right;
+    font-family:"JetBrains Mono",monospace;
+    font-size:0.68rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--text-muted);
+  }
+
+  .slide-count__track{
+    height:0.42rem;
+    overflow:hidden;
+    border-radius:999px;
+    background:rgba(255,255,255,0.08);
+  }
+
+  .slide-count__fill{
+    display:block;
+    width:0;
+    height:100%;
+    border-radius:inherit;
+    background:linear-gradient(90deg, var(--accent-global-1), var(--accent-global-2), var(--gold));
+    box-shadow:0 0 20px rgba(103,232,249,0.34);
+    transition:width 0.55s var(--ease);
+  }
+
+  .notes-panel{
+    position:fixed;
+    top:5.3rem;
+    right:1.3rem;
+    z-index:45;
+    width:min(26rem, calc(100vw - 2.6rem));
+    max-height:calc(100vh - 7.2rem);
+    overflow:auto;
+    padding:1.25rem 1.25rem 1.1rem;
+    border-radius:var(--radius-xl);
+    background:rgba(7,12,24,0.88);
+    border:1px solid rgba(148,163,184,0.18);
+    backdrop-filter:blur(24px);
+    box-shadow:var(--shadow);
+    opacity:0;
+    transform:translateY(-0.9rem) scale(0.98);
+    pointer-events:none;
+    transition:opacity 0.35s ease, transform 0.35s var(--ease);
+  }
+
+  .notes-panel.is-open{
+    opacity:1;
+    transform:none;
+    pointer-events:auto;
+  }
+
+  .notes-panel__kicker{
+    margin-bottom:0.75rem;
+    font-family:"JetBrains Mono",monospace;
+    font-size:0.72rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--cyan);
+  }
+
+  .notes-panel__title{
+    margin-bottom:0.7rem;
+    font-size:1.08rem;
+    font-weight:700;
+  }
+
+  .notes-panel__body{
+    font-size:0.96rem;
+    line-height:1.75;
+    color:var(--text-soft);
+  }
+
+  .deck{
+    position:relative;
+    width:100vw;
+    height:100svh;
+    z-index:1;
+  }
+
+  .slide{
+    position:absolute;
+    inset:0;
+    padding:5.5rem 5rem 5rem;
+    opacity:0;
+    transform:scale(0.986) translateY(1.35rem);
+    transition:opacity 0.65s var(--ease), transform 0.65s var(--ease);
+    pointer-events:none;
+  }
+
+  .slide.is-active{
+    opacity:1;
+    transform:none;
+    pointer-events:auto;
+  }
+
+  .slide__shell{
+    position:relative;
+    display:grid;
+    align-items:start;
+    width:min(1360px, 100%);
+    height:100%;
+    margin:0 auto;
+  }
+
+  .slide__shell::before{
+    content:"";
+    position:absolute;
+    inset:5% auto auto 10%;
+    width:40%;
+    height:30%;
+    background:radial-gradient(circle, var(--accent-soft), transparent 70%);
+    filter:blur(36px);
+    opacity:0.8;
+    pointer-events:none;
+  }
+
+  .slide__frame{
+    position:relative;
+    z-index:2;
+    display:grid;
+    gap:1.75rem;
+    width:100%;
+    zoom:1;
+  }
+
+  .slide__frame--center{
+    justify-items:center;
+    text-align:center;
+  }
+
+  .slide__frame--center .slide__tag{
+    align-self:center;
+  }
+
+  .slide__tag{
+    align-self:start;
+    width:max-content;
+    display:inline-flex;
+    align-items:center;
+    gap:0.55rem;
+    padding:0.35rem 0.65rem;
+    border-radius:999px;
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.08);
+    font-family:"JetBrains Mono",monospace;
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--text-muted);
+  }
+
+  .slide__tag::before{
+    content:"";
+    width:0.48rem;
+    height:0.48rem;
+    border-radius:50%;
+    background:var(--accent);
+    box-shadow:0 0 18px rgba(103,232,249,0.55);
+  }
+
+  .slide__number{
+    position:absolute;
+    top:2rem;
+    right:0;
+    z-index:1;
+    color:rgba(255,255,255,0.05);
+    font-family:"Space Grotesk",sans-serif;
+    font-size:clamp(6rem, 12vw, 11rem);
+    line-height:0.9;
+    letter-spacing:-0.06em;
+    user-select:none;
+  }
+
+  .center-copy{
+    display:grid;
+    gap:0.95rem;
+    max-width:48rem;
+    text-align:center;
+  }
+
+  .center-copy .heading,
+  .center-copy .lead{
+    margin-inline:auto;
+  }
+
+  .eyebrow{
+    margin-bottom:0.95rem;
+    font-family:"JetBrains Mono",monospace;
+    font-size:0.76rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--accent);
+  }
+
+  .display{
+    margin:0;
+    max-width:11ch;
+    font-family:"Space Grotesk",sans-serif;
+    font-size:clamp(3.4rem, 7.3vw, 6.6rem);
+    line-height:0.92;
+    letter-spacing:-0.06em;
+  }
+
+  .heading{
+    margin:0;
+    max-width:14ch;
+    font-family:"Space Grotesk",sans-serif;
+    font-size:clamp(2.3rem, 4.9vw, 4.6rem);
+    line-height:0.98;
+    letter-spacing:-0.05em;
+  }
+
+  .heading--wide{
+    max-width:18ch;
+  }
+
+  .lead{
+    margin:0;
+    max-width:42rem;
+    font-size:clamp(1.02rem, 1.6vw, 1.28rem);
+    line-height:1.7;
+    color:var(--text-soft);
+  }
+
+  .lead--narrow{
+    max-width:34rem;
+  }
+
+  .text-gradient{
+    background:linear-gradient(135deg, var(--accent), var(--accent-2));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+
+  .hero{
+    display:grid;
+    grid-template-columns:minmax(0, 1.35fr) minmax(18rem, 0.9fr);
+    gap:2rem;
+    align-items:end;
+  }
+
+  .hero__copy{
+    display:grid;
+    gap:1.25rem;
+    max-width:48rem;
+  }
+
+  .hero__chips{
+    display:flex;
+    flex-wrap:wrap;
+    gap:0.75rem;
+  }
+
+  .chip{
+    display:inline-flex;
+    align-items:center;
+    gap:0.55rem;
+    padding:0.7rem 0.9rem;
+    border-radius:999px;
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.12);
+    color:var(--white);
+    font-weight:600;
+  }
+
+  .chip__dot{
+    width:0.55rem;
+    height:0.55rem;
+    border-radius:50%;
+    background:var(--accent);
+  }
+
+  .speaker-tag{
+    font-size:1rem;
+    font-weight:600;
+    color:var(--text-soft);
+  }
+
+  .hero__panel{
+    display:grid;
+    gap:1rem;
+  }
+
+  .panel-label{
+    font-family:"JetBrains Mono",monospace;
+    font-size:0.72rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--text-muted);
+  }
+
+  .promise-list{
+    margin:0;
+    padding:0;
+    list-style:none;
+    display:grid;
+    gap:0.85rem;
+    counter-reset:item;
+  }
+
+  .promise-list li{
+    display:grid;
+    grid-template-columns:2rem 1fr;
+    gap:0.8rem;
+    color:var(--text-soft);
+    line-height:1.55;
+  }
+
+  .promise-list li::before{
+    counter-increment:item;
+    content:"0" counter(item);
+    font-family:"Space Grotesk",sans-serif;
+    font-weight:700;
+    color:var(--accent);
+  }
+
+  .glass-card{
+    position:relative;
+    overflow:hidden;
+    padding:1.25rem 1.2rem;
+    border-radius:var(--radius-lg);
+    background:linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+    border:1px solid rgba(148,163,184,0.18);
+    backdrop-filter:blur(22px);
+    box-shadow:var(--shadow);
+  }
+
+  .glass-card::before{
+    content:"";
+    position:absolute;
+    inset:0 auto auto 0;
+    width:100%;
+    height:3px;
+    background:linear-gradient(90deg, var(--card-accent, var(--accent)), transparent 75%);
+    opacity:0.9;
+  }
+
+  .glass-card--spotlight{
+    padding:1.35rem 1.3rem 1.4rem;
+  }
+
+  .glass-card__eyebrow{
+    display:block;
+    margin-bottom:0.7rem;
+    font-family:"JetBrains Mono",monospace;
+    font-size:0.68rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--text-muted);
+  }
+
+  .glass-card__title{
+    margin:0 0 0.55rem;
+    font-size:1.1rem;
+    font-weight:700;
+    letter-spacing:-0.02em;
+  }
+
+  .glass-card__body{
+    margin:0;
+    color:var(--text-soft);
+    line-height:1.68;
+  }
+
+  .glass-card__meta{
+    margin:0.8rem 0 0;
+    color:var(--accent);
+    font-size:0.88rem;
+    font-weight:600;
+  }
+
+  .card-grid{
+    display:grid;
+    gap:1rem;
+  }
+
+  .card-grid--two{grid-template-columns:repeat(2, minmax(0, 1fr))}
+  .card-grid--three{grid-template-columns:repeat(3, minmax(0, 1fr))}
+  .card-grid--four{grid-template-columns:repeat(4, minmax(0, 1fr))}
+
+  .split{
+    display:grid;
+    grid-template-columns:minmax(0, 1.15fr) minmax(18rem, 0.85fr);
+    gap:1.5rem;
+    align-items:start;
+  }
+
+  .callout{
+    padding:1.15rem 1.2rem;
+    border-radius:var(--radius-lg);
+    background:linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+    border:1px solid rgba(148,163,184,0.18);
+    color:var(--white);
+    line-height:1.7;
+  }
+
+  .callout strong{
+    color:var(--accent);
+  }
+
+  .mini-list{
+    margin:0;
+    padding:0;
+    list-style:none;
+    display:grid;
+    gap:0.7rem;
+  }
+
+  .mini-list li{
+    display:flex;
+    gap:0.7rem;
+    color:var(--text-soft);
+    line-height:1.6;
+  }
+
+  .mini-list li::before{
+    content:"";
+    flex:none;
+    width:0.55rem;
+    height:0.55rem;
+    margin-top:0.58rem;
+    border-radius:50%;
+    background:var(--accent);
+    box-shadow:0 0 14px rgba(103,232,249,0.45);
+  }
+
+  .story-line{
+    position:relative;
+    display:grid;
+    gap:1rem;
+    padding-left:1rem;
+  }
+
+  .story-line::before{
+    content:"";
+    position:absolute;
+    left:0.28rem;
+    top:0.65rem;
+    bottom:0.65rem;
+    width:2px;
+    background:linear-gradient(180deg, var(--accent), var(--accent-2), rgba(255,255,255,0.12));
+  }
+
+  .story-line__item{
+    display:grid;
+    grid-template-columns:7rem minmax(0, 1fr);
+    gap:1rem;
+    align-items:start;
+  }
+
+  .story-line__year{
+    position:relative;
+    padding-left:1.1rem;
+    font-family:"JetBrains Mono",monospace;
+    font-size:0.72rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--text-muted);
+  }
+
+  .story-line__year::before{
+    content:"";
+    position:absolute;
+    left:-0.05rem;
+    top:0.42rem;
+    width:0.75rem;
+    height:0.75rem;
+    border-radius:50%;
+    border:2px solid var(--accent);
+    background:var(--bg);
+  }
+
+  .story-line__lesson{
+    margin-top:0.7rem;
+    padding-top:0.7rem;
+    border-top:1px solid rgba(255,255,255,0.08);
+    color:var(--text-soft);
+    font-style:italic;
+  }
+
+  .stat-strip{
+    display:grid;
+    gap:1rem;
+    grid-template-columns:repeat(var(--cols, 4), minmax(0, 1fr));
+  }
+
+  .metric{
+    padding:1.05rem 1rem 1.1rem;
+    border-radius:var(--radius-lg);
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(148,163,184,0.16);
+  }
+
+  .metric__value{
+    margin-bottom:0.45rem;
+    font-family:"Space Grotesk",sans-serif;
+    font-size:clamp(2rem, 4vw, 3.4rem);
+    letter-spacing:-0.05em;
+    line-height:0.9;
+    font-variant-numeric:tabular-nums;
+  }
+
+  .metric__label{
+    font-size:0.9rem;
+    font-weight:600;
+    color:var(--text-soft);
+  }
+
+  .metric__meta{
+    margin-top:0.45rem;
+    font-size:0.82rem;
+    color:var(--text-muted);
+  }
+
+  .curve-frame{
+    width:min(100%, 56rem);
+    padding:1rem 1rem 0.8rem;
+    border-radius:var(--radius-xl);
+    background:rgba(255,255,255,0.03);
+    border:1px solid rgba(148,163,184,0.14);
+    backdrop-filter:blur(18px);
+  }
+
+  .curve-frame svg{
+    display:block;
+    width:100%;
+    height:auto;
+  }
+
+  .stage-row{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:0.75rem;
+  }
+
+  .stage-pill{
+    padding:0.7rem 0.9rem;
+    border-radius:999px;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.09);
+    color:var(--text-soft);
+    font-size:0.92rem;
+  }
+
+  .stage-pill strong{
+    color:var(--white);
+  }
+
+  .signal-stack{
+    display:grid;
+    gap:0.8rem;
+    align-content:start;
+  }
+
+  .signal-stack__item{
+    position:relative;
+    justify-self:center;
+    width:var(--width, 100%);
+    padding:1rem 1.15rem 1.05rem;
+    border-radius:var(--radius-lg);
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(148,163,184,0.16);
+  }
+
+  .signal-stack__item::before{
+    content:"";
+    position:absolute;
+    inset:0 auto 0 0;
+    width:4px;
+    border-radius:4px;
+    background:linear-gradient(180deg, var(--accent), var(--accent-2));
+  }
+
+  .signal-stack__kicker{
+    display:block;
+    margin-bottom:0.5rem;
+    font-family:"JetBrains Mono",monospace;
+    font-size:0.68rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--text-muted);
+  }
+
+  .signal-stack__item h3{
+    margin:0 0 0.4rem;
+    font-size:1.05rem;
+  }
+
+  .signal-stack__item p{
+    margin:0;
+    color:var(--text-soft);
+    line-height:1.62;
+  }
+
+  .flow{
+    display:grid;
+    grid-template-columns:repeat(5, minmax(0, 1fr));
+    gap:0.9rem;
+  }
+
+  .flow__step{
+    position:relative;
+    padding:1rem 1rem 1.05rem;
+    border-radius:var(--radius-lg);
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(148,163,184,0.16);
+  }
+
+  .flow__step:not(:last-child)::after{
+    content:"";
+    position:absolute;
+    top:50%;
+    right:-0.82rem;
+    width:1.1rem;
+    height:2px;
+    background:linear-gradient(90deg, var(--accent), transparent);
+  }
+
+  .flow__step-index{
+    margin-bottom:0.55rem;
+    font-family:"JetBrains Mono",monospace;
+    font-size:0.7rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--accent);
+  }
+
+  .flow__step h3{
+    margin:0 0 0.35rem;
+    font-size:1rem;
+  }
+
+  .flow__step p{
+    margin:0;
+    color:var(--text-soft);
+    line-height:1.6;
+    font-size:0.95rem;
+  }
+
+  .checklist{
+    margin:0;
+    padding:0;
+    list-style:none;
+    display:grid;
+    gap:0.7rem;
+  }
+
+  .checklist li{
+    display:flex;
+    gap:0.8rem;
+    color:var(--text-soft);
+    line-height:1.6;
+  }
+
+  .checklist li::before{
+    content:"+";
+    flex:none;
+    width:1.35rem;
+    height:1.35rem;
+    margin-top:0.1rem;
+    display:grid;
+    place-items:center;
+    border-radius:0.42rem;
+    background:rgba(103,232,249,0.12);
+    color:var(--accent);
+    font-weight:700;
+  }
+
+  .compare-grid{
+    display:grid;
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    gap:1rem;
+  }
+
+  .compare-panel{
+    padding:1.2rem 1.2rem 1.15rem;
+    border-radius:var(--radius-xl);
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(148,163,184,0.16);
+  }
+
+  .compare-panel--bright{
+    background:linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.04));
+    border-color:rgba(255,255,255,0.2);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,0.03);
+  }
+
+  .compare-panel__label{
+    margin-bottom:0.75rem;
+    font-family:"JetBrains Mono",monospace;
+    font-size:0.7rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--text-muted);
+  }
+
+  .compare-panel h3{
+    margin:0 0 0.9rem;
+    font-size:1.2rem;
+  }
+
+  .compare-panel ul{
+    margin:0;
+    padding:0;
+    list-style:none;
+    display:grid;
+    gap:0.65rem;
+  }
+
+  .compare-panel li{
+    padding-bottom:0.65rem;
+    border-bottom:1px solid rgba(255,255,255,0.06);
+    color:var(--text-soft);
+    line-height:1.55;
+  }
+
+  .compare-panel li:last-child{
+    padding-bottom:0;
+    border-bottom:none;
+  }
+
+  .tag-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:0.7rem;
+  }
+
+  .resource-tag{
+    display:inline-flex;
+    align-items:center;
+    gap:0.45rem;
+    padding:0.6rem 0.82rem;
+    border-radius:999px;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.1);
+    color:var(--text-soft);
+  }
+
+  .resource-tag::before{
+    content:"";
+    width:0.5rem;
+    height:0.5rem;
+    border-radius:50%;
+    background:var(--accent);
+  }
+
+  .roadmap{
+    display:grid;
+    grid-template-columns:repeat(4, minmax(0, 1fr));
+    gap:1rem;
+  }
+
+  .roadmap__card{
+    padding:1.15rem 1rem 1.1rem;
+    border-radius:var(--radius-lg);
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(148,163,184,0.16);
+  }
+
+  .roadmap__year{
+    margin-bottom:0.6rem;
+    font-family:"Space Grotesk",sans-serif;
+    font-size:2rem;
+    line-height:1;
+    letter-spacing:-0.04em;
+    color:var(--accent);
+  }
+
+  .roadmap__title{
+    margin-bottom:0.7rem;
+    font-size:1rem;
+    font-weight:700;
+  }
+
+  .roadmap__list{
+    margin:0;
+    padding:0;
+    list-style:none;
+    display:grid;
+    gap:0.55rem;
+  }
+
+  .roadmap__list li{
+    display:flex;
+    gap:0.55rem;
+    color:var(--text-soft);
+    line-height:1.5;
+    font-size:0.92rem;
+  }
+
+  .roadmap__list li::before{
+    content:">";
+    color:var(--accent);
+    font-family:"JetBrains Mono",monospace;
+  }
+
+  .habit-grid{
+    display:grid;
+    grid-template-columns:repeat(3, minmax(0, 1fr));
+    gap:1rem;
+  }
+
+  .habit-card{
+    padding:1.25rem 1.1rem 1.15rem;
+    border-radius:var(--radius-xl);
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(148,163,184,0.16);
+    text-align:center;
+  }
+
+  .habit-ring{
+    position:relative;
+    width:9rem;
+    height:9rem;
+    margin:0 auto 1rem;
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    background:radial-gradient(circle at center, rgba(10,18,35,0.9) 58%, transparent 59%);
+  }
+
+  .habit-ring::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    padding:4px;
+    border-radius:50%;
+    background:conic-gradient(var(--accent), var(--accent-2), var(--accent));
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite:xor;
+    mask-composite:exclude;
+    animation:spin 8s linear infinite;
+  }
+
+  .habit-ring__value{
+    font-family:"Space Grotesk",sans-serif;
+    font-size:3.5rem;
+    line-height:1;
+    letter-spacing:-0.05em;
+  }
+
+  .habit-card h3{
+    margin:0 0 0.45rem;
+    font-size:1.08rem;
+  }
+
+  .habit-card p{
+    margin:0;
+    color:var(--text-soft);
+    line-height:1.58;
+  }
+
+  .scoreboard{
+    display:grid;
+    grid-template-columns:repeat(3, minmax(0, 1fr));
+    gap:0.8rem;
+  }
+
+  .scoreboard__item{
+    padding:0.95rem 1rem;
+    border-radius:var(--radius-lg);
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(148,163,184,0.16);
+  }
+
+  .scoreboard__item strong{
+    display:block;
+    margin-bottom:0.4rem;
+    font-size:0.95rem;
+  }
+
+  .quote-block{
+    position:relative;
+    max-width:54rem;
+    font-size:clamp(1.45rem, 2.8vw, 2.35rem);
+    line-height:1.45;
+    letter-spacing:-0.03em;
+    color:var(--white);
+  }
+
+  .quote-block::before{
+    content:"\"";
+    position:absolute;
+    top:-1.2rem;
+    left:-1.4rem;
+    font-family:"Space Grotesk",sans-serif;
+    font-size:6rem;
+    line-height:1;
+    color:rgba(255,255,255,0.08);
+  }
+
+  .contact-row{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:1rem;
+  }
+
+  .contact-card{
+    display:flex;
+    align-items:center;
+    gap:0.75rem;
+    padding:1rem 1.15rem;
+    border-radius:999px;
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.12);
+    color:var(--white);
+    font-weight:600;
+  }
+
+  .contact-card__dot{
+    width:0.68rem;
+    height:0.68rem;
+    border-radius:50%;
+    background:var(--accent);
+  }
+
+  .spacer-sm{height:0.7rem}
+
+  [data-reveal]{
+    opacity:0;
+    transform:translateY(1.2rem) scale(0.985);
+    transition:
+      opacity 0.68s var(--ease),
+      transform 0.68s var(--ease);
+    transition-delay:var(--delay, 0s);
+  }
+
+  .slide.is-active [data-reveal]{
+    opacity:1;
+    transform:none;
+  }
+
+  @keyframes drift{
+    0%{transform:translate3d(0,0,0)}
+    100%{transform:translate3d(4rem,-2rem,0)}
+  }
+
+  @keyframes spin{
+    to{transform:rotate(360deg)}
+  }
+
+  @media (max-width: 1180px){
+    .slide{padding:5.3rem 2.2rem 5.4rem}
+    .hero,
+    .split{grid-template-columns:1fr}
+    .card-grid--three,
+    .card-grid--four,
+    .roadmap,
+    .stat-strip{grid-template-columns:repeat(2, minmax(0, 1fr))}
+    .compare-grid,
+    .habit-grid,
+    .scoreboard,
+    .flow{grid-template-columns:1fr}
+    .flow__step:not(:last-child)::after{display:none}
+    .story-line__item{grid-template-columns:1fr}
+    .story-line__year{padding-left:1.3rem}
+  }
+
+  @media (max-height: 860px){
+    html{font-size:15px}
+    .hud{top:0.9rem}
+    .slide{padding:4.8rem 3rem 3.7rem}
+    .brand{padding:0.62rem 0.9rem}
+    .hud__button{padding:0.62rem 0.88rem}
+    .rail{right:0.95rem; gap:0.42rem}
+    .shortcut-bar{bottom:0.95rem}
+    .slide-count{bottom:0.95rem}
+    .notes-panel{
+      top:4.75rem;
+      max-height:calc(100vh - 6rem);
+    }
+  }
+
+  @media (max-height: 740px){
+    html{font-size:14px}
+    .slide{padding:4.4rem 2.4rem 3rem}
+    .shortcut-bar{display:none}
+    .slide-count{padding:0.82rem 0.9rem}
+    .notes-panel{
+      top:4.45rem;
+      max-height:calc(100vh - 5.4rem);
+    }
+  }
+
+  @media (max-width: 860px){
+    html{font-size:15px}
+    .hud{left:1rem; right:1rem; top:1rem}
+    .brand{padding:0.65rem 0.85rem}
+    .rail{
+      top:auto;
+      left:1rem;
+      right:1rem;
+      bottom:4.8rem;
+      transform:none;
+      flex-direction:row;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:0.5rem;
+    }
+    .rail__label{display:none}
+    .slide{padding:6.2rem 1rem 7.2rem}
+    .slide__number{top:2.6rem; font-size:4.4rem}
+    .shortcut-bar{display:none}
+    .slide-count{
+      left:1rem;
+      right:1rem;
+      bottom:1rem;
+      width:auto;
+      gap:0.55rem;
+      padding:0.8rem 0.9rem;
+    }
+    .slide-count__title,
+    .slide-count__track{display:none}
+    .slide-count__percent{font-size:1.2rem}
+    .slide-count__chapter{max-width:8rem}
+    .card-grid--two,
+    .card-grid--three,
+    .card-grid--four,
+    .roadmap,
+    .stat-strip{grid-template-columns:1fr}
+    .notes-panel{
+      top:auto;
+      right:1rem;
+      left:1rem;
+      bottom:5.4rem;
+      width:auto;
+      max-height:50vh;
+    }
+    .habit-ring{width:7.8rem; height:7.8rem}
+    .signal-stack__item{width:100%}
+  }
+
+  @media (max-width: 640px){
+    .hud{
+      flex-direction:column;
+      align-items:stretch;
+    }
+    .hud__actions{justify-content:space-between}
+    .display{font-size:clamp(2.8rem, 13vw, 4rem)}
+    .heading{font-size:clamp(2rem, 10vw, 3rem)}
+    .quote-block{font-size:1.25rem}
+    .contact-row{flex-direction:column; width:100%}
+    .contact-card{justify-content:center}
+    .promise-list li{grid-template-columns:1.8rem 1fr}
+    .slide-count__label{display:none}
+    .slide-count__chapter{max-width:6.5rem}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{
+      animation:none !important;
+      transition:none !important;
+    }
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+  <div class="ambient ambient--one"></div>
+  <div class="ambient ambient--two"></div>
+  <div class="ambient ambient--three"></div>
+  <div class="grid-layer"></div>
+  <div class="noise-layer"></div>
+
+  <div class="progress" aria-hidden="true">
+    <span class="progress__bar" id="progressBar"></span>
+  </div>
+
+  <header class="hud">
+    <div class="brand">
+      <span class="brand__dot"></span>
+      <span class="brand__copy">
+        <span class="brand__kicker">NIT Mizoram</span>
+        <span class="brand__title">Alumni keynote deck</span>
+      </span>
+    </div>
+    <div class="hud__actions">
+      <button class="hud__button" id="notesToggle" type="button" aria-expanded="false">Speaker notes</button>
+    </div>
+  </header>
+
+  <nav class="rail" id="rail" aria-label="Slide navigation"></nav>
+
+  <div class="shortcut-bar">
+    <span><kbd>&larr;</kbd> <kbd>&rarr;</kbd> move</span>
+    <span><kbd>N</kbd> notes</span>
+    <span><kbd>Home</kbd> start</span>
+  </div>
+
+  <div class="slide-count" aria-live="polite">
+    <div class="slide-count__top">
+      <span class="slide-count__label">Story progress</span>
+      <span class="slide-count__percent" id="progressPercent">00%</span>
+    </div>
+    <div class="slide-count__title" id="progressTitle">From Campus to Cloud</div>
+    <div class="slide-count__meta">
+      <div class="slide-count__counter">
+        <span class="slide-count__current" id="currentSlide">01</span>
+        <span class="slide-count__muted">/</span>
+        <span class="slide-count__total" id="totalSlides">14</span>
+      </div>
+      <span class="slide-count__chapter" id="progressChapter">Opening</span>
+    </div>
+    <div class="slide-count__track" aria-hidden="true">
+      <span class="slide-count__fill" id="progressPanelFill"></span>
+    </div>
+  </div>
+
+  <aside class="notes-panel" id="notesPanel" aria-live="polite">
+    <div class="notes-panel__kicker">Speaker notes</div>
+    <div class="notes-panel__title" id="notesTitle">Loading</div>
+    <div class="notes-panel__body" id="notesBody">Loading</div>
+  </aside>
+
+  <main class="deck" id="deck"></main>
+
+<script>
+(function(){
+  const deckEl = document.getElementById("deck");
+  const railEl = document.getElementById("rail");
+  const progressBar = document.getElementById("progressBar");
+  const progressPercentEl = document.getElementById("progressPercent");
+  const progressTitleEl = document.getElementById("progressTitle");
+  const progressChapterEl = document.getElementById("progressChapter");
+  const progressPanelFill = document.getElementById("progressPanelFill");
+  const currentSlideEl = document.getElementById("currentSlide");
+  const totalSlidesEl = document.getElementById("totalSlides");
+  const notesPanel = document.getElementById("notesPanel");
+  const notesTitle = document.getElementById("notesTitle");
+  const notesBody = document.getElementById("notesBody");
+  const notesToggle = document.getElementById("notesToggle");
+
+  function frame(chapter, body, center){
+    return `
+      <div class="slide__frame${center ? " slide__frame--center" : ""}">
+        <div class="slide__tag" data-reveal style="--delay:.02s">${chapter}</div>
+        ${body}
+      </div>
+    `;
+  }
+
+  function sectionHeader(config){
+    return `
+      <div class="${config.center ? "center-copy" : ""}">
+        <div class="eyebrow" data-reveal style="--delay:.05s">${config.eyebrow}</div>
+        <h2 class="heading ${config.wide ? "heading--wide" : ""}" data-reveal style="--delay:.12s">${config.title}</h2>
+        ${config.body ? `<p class="lead ${config.center ? "" : "lead--narrow"}" data-reveal style="--delay:.2s">${config.body}</p>` : ""}
+      </div>
+    `;
+  }
+
+  function cardGrid(items, columns, delayStart){
+    return `
+      <div class="card-grid card-grid--${columns}">
+        ${items.map((item, index) => `
+          <article class="glass-card" data-reveal style="--delay:${(delayStart + index * 0.08).toFixed(2)}s; --card-accent:${item.accent || "var(--accent)"};">
+            ${item.eyebrow ? `<span class="glass-card__eyebrow">${item.eyebrow}</span>` : ""}
+            <h3 class="glass-card__title">${item.title}</h3>
+            <p class="glass-card__body">${item.body}</p>
+            ${item.meta ? `<p class="glass-card__meta">${item.meta}</p>` : ""}
+          </article>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  function miniList(items, delayStart, reveal){
+    return `
+      <ul class="mini-list">
+        ${items.map((item, index) => `
+          <li${reveal ? ` data-reveal style="--delay:${(delayStart + index * 0.06).toFixed(2)}s"` : ""}>${item}</li>
+        `).join("")}
+      </ul>
+    `;
+  }
+
+  function checklist(items, delayStart, reveal){
+    return `
+      <ul class="checklist">
+        ${items.map((item, index) => `
+          <li${reveal ? ` data-reveal style="--delay:${(delayStart + index * 0.06).toFixed(2)}s"` : ""}>${item}</li>
+        `).join("")}
+      </ul>
+    `;
+  }
+
+  function timeline(items, delayStart){
+    return `
+      <div class="story-line">
+        ${items.map((item, index) => `
+          <article class="story-line__item" data-reveal style="--delay:${(delayStart + index * 0.08).toFixed(2)}s">
+            <div class="story-line__year">${item.year}</div>
+            <div class="glass-card" style="--card-accent:${item.accent || "var(--accent)"};">
+              <span class="glass-card__eyebrow">${item.kicker}</span>
+              <h3 class="glass-card__title">${item.title}</h3>
+              <p class="glass-card__body">${item.body}</p>
+              ${item.lesson ? `<div class="story-line__lesson">${item.lesson}</div>` : ""}
+            </div>
+          </article>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  function metricStrip(items, delayStart){
+    return `
+      <div class="stat-strip" style="--cols:${items.length}">
+        ${items.map((item, index) => {
+          const valueMarkup = item.count !== undefined
+            ? `<span data-count="${item.count}" data-prefix="${item.prefix || ""}" data-suffix="${item.suffix || ""}">0</span>`
+            : item.value;
+          return `
+            <article class="metric" data-reveal style="--delay:${(delayStart + index * 0.08).toFixed(2)}s">
+              <div class="metric__value" style="${item.color ? `color:${item.color};` : ""}">${valueMarkup}</div>
+              <div class="metric__label">${item.label}</div>
+              ${item.meta ? `<div class="metric__meta">${item.meta}</div>` : ""}
+            </article>
+          `;
+        }).join("")}
+      </div>
+    `;
+  }
+
+  function signalStack(items, delayStart){
+    return `
+      <div class="signal-stack">
+        ${items.map((item, index) => `
+          <article class="signal-stack__item" data-reveal style="--delay:${(delayStart + index * 0.08).toFixed(2)}s; --width:${item.width};">
+            <span class="signal-stack__kicker">${item.kicker}</span>
+            <h3>${item.title}</h3>
+            <p>${item.body}</p>
+          </article>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  function flowSteps(items, delayStart){
+    return `
+      <div class="flow">
+        ${items.map((item, index) => `
+          <article class="flow__step" data-reveal style="--delay:${(delayStart + index * 0.08).toFixed(2)}s">
+            <div class="flow__step-index">Step ${index + 1}</div>
+            <h3>${item.title}</h3>
+            <p>${item.body}</p>
+          </article>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  function comparePanels(left, right, delayStart){
+    return `
+      <div class="compare-grid">
+        <section class="compare-panel" data-reveal style="--delay:${delayStart.toFixed(2)}s">
+          <div class="compare-panel__label">${left.label}</div>
+          <h3>${left.title}</h3>
+          <ul>${left.items.map((item) => `<li>${item}</li>`).join("")}</ul>
+        </section>
+        <section class="compare-panel compare-panel--bright" data-reveal style="--delay:${(delayStart + 0.08).toFixed(2)}s">
+          <div class="compare-panel__label">${right.label}</div>
+          <h3>${right.title}</h3>
+          <ul>${right.items.map((item) => `<li>${item}</li>`).join("")}</ul>
+        </section>
+      </div>
+    `;
+  }
+
+  function tagRow(items, delayStart){
+    return `
+      <div class="tag-row">
+        ${items.map((item, index) => `
+          <span class="resource-tag" data-reveal style="--delay:${(delayStart + index * 0.05).toFixed(2)}s">${item}</span>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  function roadmap(items, delayStart){
+    return `
+      <div class="roadmap">
+        ${items.map((item, index) => `
+          <article class="roadmap__card" data-reveal style="--delay:${(delayStart + index * 0.08).toFixed(2)}s">
+            <div class="roadmap__year">${item.year}</div>
+            <div class="roadmap__title">${item.title}</div>
+            <ul class="roadmap__list">
+              ${item.items.map((point) => `<li>${point}</li>`).join("")}
+            </ul>
+          </article>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  function habitGrid(items, delayStart){
+    return `
+      <div class="habit-grid">
+        ${items.map((item, index) => `
+          <article class="habit-card" data-reveal style="--delay:${(delayStart + index * 0.08).toFixed(2)}s">
+            <div class="habit-ring"><span class="habit-ring__value">${item.value}</span></div>
+            <h3>${item.title}</h3>
+            <p>${item.body}</p>
+          </article>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  function scoreboard(items, delayStart){
+    return `
+      <div class="scoreboard">
+        ${items.map((item, index) => `
+          <article class="scoreboard__item" data-reveal style="--delay:${(delayStart + index * 0.08).toFixed(2)}s">
+            <strong>${item.title}</strong>
+            <span>${item.body}</span>
+          </article>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  function confidenceCurve(){
+    return `
+      <div class="curve-frame" data-reveal style="--delay:.28s">
+        <svg viewBox="0 0 920 360" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Confidence curve">
+          <defs>
+            <linearGradient id="curveGradient" x1="80" y1="0" x2="860" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#67e8f9"></stop>
+              <stop offset="52%" stop-color="#fb923c"></stop>
+              <stop offset="100%" stop-color="#34d399"></stop>
+            </linearGradient>
+            <linearGradient id="areaGradient" x1="470" y1="70" x2="470" y2="300" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#67e8f9" stop-opacity="0.18"></stop>
+              <stop offset="100%" stop-color="#67e8f9" stop-opacity="0"></stop>
+            </linearGradient>
+          </defs>
+          <line x1="72" y1="296" x2="860" y2="296" stroke="#25304a" stroke-width="1"></line>
+          <line x1="72" y1="224" x2="860" y2="224" stroke="#1b2438" stroke-width="1" stroke-dasharray="5 6"></line>
+          <line x1="72" y1="148" x2="860" y2="148" stroke="#1b2438" stroke-width="1" stroke-dasharray="5 6"></line>
+          <text x="32" y="300" fill="#62728f" font-family="Inter" font-size="11">LOW</text>
+          <text x="28" y="80" fill="#62728f" font-family="Inter" font-size="11">HIGH</text>
+          <path d="M88 276 C150 272 188 92 232 76 S350 306 418 278 C470 255 520 196 584 154 C648 112 738 92 852 86 L852 296 L88 296 Z" fill="url(#areaGradient)"></path>
+          <path d="M88 276 C150 272 188 92 232 76 S350 306 418 278 C470 255 520 196 584 154 C648 112 738 92 852 86" stroke="url(#curveGradient)" stroke-width="6" stroke-linecap="round"></path>
+          <circle cx="232" cy="76" r="7" fill="#67e8f9"></circle>
+          <circle cx="418" cy="278" r="7" fill="#fb923c"></circle>
+          <circle cx="584" cy="154" r="7" fill="#fbbf24"></circle>
+          <circle cx="852" cy="86" r="7" fill="#34d399"></circle>
+          <text x="192" y="54" fill="#67e8f9" font-family="JetBrains Mono" font-size="12">college peak</text>
+          <text x="348" y="324" fill="#fb923c" font-family="JetBrains Mono" font-size="12">imposter dip</text>
+          <text x="538" y="134" fill="#fbbf24" font-family="JetBrains Mono" font-size="12">recovery</text>
+          <text x="736" y="66" fill="#34d399" font-family="JetBrains Mono" font-size="12">groove</text>
+        </svg>
+      </div>
+      <div class="stage-row">
+        <div class="stage-pill" data-reveal style="--delay:.38s"><strong>Peak:</strong> confidence before the real bar appears.</div>
+        <div class="stage-pill" data-reveal style="--delay:.44s"><strong>Dip:</strong> first real complexity, review, rejection, pressure.</div>
+        <div class="stage-pill" data-reveal style="--delay:.5s"><strong>Recovery:</strong> learning replaces comparison.</div>
+        <div class="stage-pill" data-reveal style="--delay:.56s"><strong>Groove:</strong> repetition turns into calm confidence.</div>
+      </div>
+    `;
+  }
+
+  const slides = [
+    {
+      id:"opening",
+      navLabel:"Opening",
+      chapter:"Opening",
+      plainTitle:"From Campus to Cloud",
+      center:false,
+      theme:["#67e8f9", "#60a5fa", "rgba(103,232,249,0.22)"],
+      note:"Open warm. Ask for a quick show of hands by year. Set the expectation that this is practical, not motivational wallpaper.",
+      body:`
+        <div class="hero">
+          <div class="hero__copy">
+            <div>
+              <div class="eyebrow" data-reveal style="--delay:.05s">Alumni Session | NIT Mizoram</div>
+              <h1 class="display" data-reveal style="--delay:.12s">From <span class="text-gradient">Campus</span><br>to <span class="text-gradient">Cloud</span></h1>
+            </div>
+            <p class="lead" data-reveal style="--delay:.2s">A sharper roadmap from NIT Mizoram to Microsoft - built around compounding skill, visible proof, and the ability to learn faster than the room.</p>
+            <div class="hero__chips">
+              <span class="chip" data-reveal style="--delay:.28s"><span class="chip__dot"></span>Real story</span>
+              <span class="chip" data-reveal style="--delay:.33s"><span class="chip__dot"></span>Actionable playbook</span>
+              <span class="chip" data-reveal style="--delay:.38s"><span class="chip__dot"></span>AI-ready mindset</span>
+            </div>
+            <div class="speaker-tag" data-reveal style="--delay:.44s">Ankur Singh | Gold Medalist, CSE 2016</div>
+          </div>
+          <aside class="glass-card glass-card--spotlight hero__panel" data-reveal style="--delay:.24s; --card-accent:var(--accent-2);">
+            <div class="panel-label">What you should leave with</div>
+            <ul class="promise-list">
+              <li>A believable path from NIT Mizoram to strong product teams.</li>
+              <li>A cleaner system for projects, interviews, and off-campus hiring.</li>
+              <li>A practical way to use AI without weakening your fundamentals.</li>
+            </ul>
+          </aside>
+        </div>
+      `
+    },
+    {
+      id:"session-map",
+      navLabel:"Agenda",
+      chapter:"Session Flow",
+      plainTitle:"What the next two hours will give you",
+      center:false,
+      theme:["#60a5fa", "#8b5cf6", "rgba(96,165,250,0.18)"],
+      note:"Set expectation early: this is a 2-hour, workshop-style alumni session. Tell them you will mix story, belief resets, concrete systems, templates, and time for practical Q&A.",
+      body:`
+        ${sectionHeader({
+          eyebrow:"Today's structure",
+          title:"What the next two hours will give you",
+          body:"This is not just a motivation talk. It is a long-form session designed to change belief, sharpen execution, and give you practical material you can use tonight."
+        })}
+        ${metricStrip([
+          {
+            value:"01",
+            label:"Mindset reset",
+            meta:"Confidence, rejection, and self-belief.",
+            color:"var(--accent)"
+          },
+          {
+            value:"02",
+            label:"Career systems",
+            meta:"Projects, proof, networking, and applications.",
+            color:"var(--white)"
+          },
+          {
+            value:"03",
+            label:"Interview help",
+            meta:"Preparation, recovery scripts, and story banks.",
+            color:"var(--green)"
+          },
+          {
+            value:"04",
+            label:"Action plan",
+            meta:"A practical sprint for the next 30 days.",
+            color:"var(--gold)"
+          }
+        ], 0.28)}
+        ${cardGrid([
+          {
+            title:"Built like a workshop",
+            body:"Expect pauses for self-audit, quick reflection, and a few slides you should literally screenshot for later.",
+            accent:"#67e8f9"
+          },
+          {
+            title:"Built for immediate use",
+            body:"You will leave with resume ideas, outreach scripts, project filters, interview prep systems, and a plan for what to do next.",
+            accent:"#8b5cf6"
+          }
+        ], "two", 0.58)}
+      `
+    },
+    {
+      id:"thesis",
+      navLabel:"Thesis",
+      chapter:"Core Thesis",
+      plainTitle:"Your college is context, not destiny",
+      center:true,
+      theme:["#8b5cf6", "#67e8f9", "rgba(139,92,246,0.22)"],
+      note:"Land the main message early: smaller campus is not a ceiling. It only means you must create signal earlier and more deliberately.",
+      body:`
+        ${sectionHeader({
+          eyebrow:"One sentence version",
+          title:"Your college is context. It is not your ceiling.",
+          body:"Students from smaller campuses win by creating fast feedback loops, visible proof, and consistent motion long before the world notices them.",
+          center:true,
+          wide:true
+        })}
+        <div class="quote-block" data-reveal style="--delay:.28s">The goal is not to look impressive for a week. The goal is to become impossible to ignore over two years.</div>
+        ${cardGrid([
+          {
+            title:"Compound skill",
+            body:"Build fundamentals and projects in parallel so theory and shipping reinforce each other.",
+            accent:"#67e8f9"
+          },
+          {
+            title:"Create proof",
+            body:"Your GitHub, demos, README files, and write-ups should speak before your college name does.",
+            accent:"#60a5fa"
+          },
+          {
+            title:"Play the real game",
+            body:"Off-campus hiring is a volume game with timing, preparation, and emotional resilience.",
+            accent:"#fbbf24"
+          },
+          {
+            title:"Use AI well",
+            body:"Let AI make you faster, not shallower. Speed is useful only when judgment stays yours.",
+            accent:"#34d399"
+          }
+        ], "four", 0.34)}
+      `
+    },
+    {
+      id:"campus-edge",
+      navLabel:"Edge",
+      chapter:"Campus Advantage",
+      plainTitle:"What NIT Mizoram can give you",
+      center:false,
+      theme:["#34d399", "#fbbf24", "rgba(52,211,153,0.2)"],
+      note:"Reframe the campus honestly. It may not hand out brand leverage, but it gives more room for ownership and experimentation.",
+      body:`
+        ${sectionHeader({
+          eyebrow:"NIT Mizoram advantage",
+          title:"What this campus can give you if you use it well",
+          body:"A smaller system can become an advantage because it gives you surface area to lead, build, and get feedback faster."
+        })}
+        ${cardGrid([
+          {
+            eyebrow:"01 | Ownership",
+            title:"You can stand out faster",
+            body:"Smaller batches mean more access to professors, clubs, events, and visible responsibility.",
+            accent:"#67e8f9"
+          },
+          {
+            eyebrow:"02 | Initiative",
+            title:"You learn to create your own ladder",
+            body:"When the ecosystem is thinner, you stop waiting and start building your own momentum.",
+            accent:"#8b5cf6"
+          },
+          {
+            eyebrow:"03 | Adaptability",
+            title:"Self-learning becomes your default mode",
+            body:"That habit matters more in tech than any single college advantage because the stack keeps changing.",
+            accent:"#fbbf24"
+          }
+        ], "three", 0.28)}
+        <div class="split">
+          <div class="callout" data-reveal style="--delay:.56s"><strong>Your edge is not prestige.</strong> It is the ability to touch more layers - code, clubs, hackathons, professors, peers - without disappearing inside a crowd.</div>
+          <div class="glass-card" data-reveal style="--delay:.64s; --card-accent:var(--accent-2);">
+            <span class="glass-card__eyebrow">Project ideas rooted in campus life</span>
+            ${miniList([
+              "Hostel issue tracker with status updates and ownership.",
+              "Mess feedback dashboard with simple analytics and trends.",
+              "Club or fest portal for registrations, schedules, and communication.",
+              "Department knowledge base for notes, prep material, and alumni connects."
+            ], 0.7, false)}
+          </div>
+        </div>
+      `
+    },
+    {
+      id:"doubt-fuel",
+      navLabel:"Doubt",
+      chapter:"Mindset Reset",
+      plainTitle:"Turn doubt into fuel",
+      center:false,
+      theme:["#fb923c", "#67e8f9", "rgba(251,146,60,0.18)"],
+      note:"This is a strong motivational beat. Ask them what belief quietly holds them back, then turn each belief into an action: more signal, more reps, more conversations.",
+      body:`
+        ${sectionHeader({
+          eyebrow:"Reframe the story",
+          title:"Turn doubt into fuel instead of identity",
+          body:"The problem is not that you have doubts. The problem is when doubt becomes your identity instead of your trigger to move."
+        })}
+        ${cardGrid([
+          {
+            eyebrow:"If you think...",
+            title:"My campus is not famous enough",
+            body:"Then your job is to build public proof faster: sharper projects, clearer GitHub, better conversations, better timing.",
+            meta:"Response: more signal, not less ambition.",
+            accent:"#fb923c"
+          },
+          {
+            eyebrow:"If you think...",
+            title:"I am already behind",
+            body:"Then your answer is compounding. A strong six months beats a weak three years. Momentum matters more than drama.",
+            meta:"Response: start the streak now.",
+            accent:"#67e8f9"
+          },
+          {
+            eyebrow:"If you think...",
+            title:"I do not know the right people",
+            body:"Then start with one senior, one alumnus, one peer, one message at a time. Networks are built, not assigned.",
+            meta:"Response: conversations create access.",
+            accent:"#fbbf24"
+          }
+        ], "three", 0.28)}
+        <div class="callout" data-reveal style="--delay:.62s"><strong>Doubt can become energy.</strong> Let it push you toward better systems, better proof, and more deliberate action.</div>
+      `
+    },
+    {
+      id:"journey",
+      navLabel:"Journey",
+      chapter:"Career Arc",
+      plainTitle:"The path in chapters",
+      center:false,
+      theme:["#67e8f9", "#fbbf24", "rgba(96,165,250,0.18)"],
+      note:"Walk the story as chapters, not brands. The lesson is that every transition was prepared for before it was visible from outside.",
+      body:`
+        ${sectionHeader({
+          eyebrow:"The journey",
+          title:"Four chapters, one path",
+          body:"The real story is not one big leap. It is a sequence of upgrades in initiative, engineering discipline, product rigor, and scale."
+        })}
+        ${cardGrid([
+          {
+            eyebrow:"2012-2016 | NIT Mizoram",
+            title:"Student years",
+            body:"Built self-learning habits, ownership, and the ability to create momentum without waiting for perfect conditions.",
+            meta:"Lesson: initiative beats ideal surroundings.",
+            accent:"#67e8f9"
+          },
+          {
+            eyebrow:"2016-2019 | Intellect",
+            title:"First real codebase",
+            body:"Learned enterprise constraints, ambiguity, and the difference between writing code and shipping software.",
+            meta:"Lesson: real constraints build judgment.",
+            accent:"#60a5fa"
+          },
+          {
+            eyebrow:"2019-2020 | Oracle",
+            title:"Product rigor",
+            body:"Sharpened review standards, product thinking, and comfort with a higher engineering bar.",
+            meta:"Lesson: growth often feels like discomfort.",
+            accent:"#fbbf24"
+          },
+          {
+            eyebrow:"2020-present | Microsoft",
+            title:"Global scale",
+            body:"Moved into modern web, AI-assisted workflows, and product work that reaches millions of users.",
+            meta:"Lesson: quiet preparation becomes visible later.",
+            accent:"#34d399"
+          }
+        ], "two", 0.28)}
+        <div class="callout" data-reveal style="--delay:.62s"><strong>Pattern:</strong> every transition started before it was visible - learning early, preparing while busy, and treating discomfort as a signal to level up.</div>
+      `
+    },
+    {
+      id:"confidence",
+      navLabel:"Truth",
+      chapter:"Honest Truth",
+      plainTitle:"The confidence dip is normal",
+      center:true,
+      theme:["#fb923c", "#fb7185", "rgba(251,146,60,0.2)"],
+      note:"Slow down here. Normalize the dip so students do not mistake it for failure when it happens to them.",
+      body:`
+        ${sectionHeader({
+          eyebrow:"The honest part",
+          title:"The confidence dip is normal",
+          body:"The first real codebase, the first hard review, the first rejection - they shake almost everyone. The dip is not failure. It is recalibration.",
+          center:true,
+          wide:true
+        })}
+        ${confidenceCurve()}
+        <div class="callout" data-reveal style="--delay:.62s; max-width:44rem; margin:0 auto; text-align:center;"><strong>Do not confuse being new with being bad.</strong> The engineers who eventually become calm at scale almost always pass through this exact shape.</div>
+      `
+    },
+    {
+      id:"rejection-data",
+      navLabel:"Rejection",
+      chapter:"Mindset Reset",
+      plainTitle:"Rejection is data, not identity",
+      center:false,
+      theme:["#fb7185", "#fbbf24", "rgba(251,113,133,0.18)"],
+      note:"Normalize rejection here. Share one rejection that hurt and what it taught you. Tell them emotion is allowed, but stagnation is optional.",
+      body:`
+        ${sectionHeader({
+          eyebrow:"A better interpretation",
+          title:"Rejection is data, not identity",
+          body:"Rejection still hurts. But if you keep treating it as a verdict on your future, you will stop long before the process would have rewarded you."
+        })}
+        ${comparePanels(
+          {
+            label:"Unhelpful interpretation",
+            title:"What rejection makes you say",
+            items:[
+              "I am not good enough for top companies.",
+              "Students from better colleges are automatically ahead forever.",
+              "One bad loop means the door is closed.",
+              "I should wait until I feel completely ready."
+            ]
+          },
+          {
+            label:"Useful interpretation",
+            title:"What rejection should tell you",
+            items:[
+              "This loop exposed the next skill to train.",
+              "You need stronger signal, not smaller ambition.",
+              "Volume and timing are part of the game.",
+              "The next attempt should happen with better preparation, not more fear."
+            ]
+          },
+          0.28
+        )}
+        <div class="callout" data-reveal style="--delay:.52s"><strong>Pay the emotion tax, keep the feedback.</strong> Feel the sting, write down the lesson, and get back to motion.</div>
+      `
+    },
+    {
+      id:"compounding",
+      navLabel:"Compounding",
+      chapter:"Compounding Skills",
+      plainTitle:"Four things that matter more than hype",
+      center:false,
+      theme:["#67e8f9", "#34d399", "rgba(103,232,249,0.18)"],
+      note:"This is the operating system slide. Make the math of consistency tangible and simple.",
+      body:`
+        <div class="split">
+          <div>
+            ${sectionHeader({
+              eyebrow:"What compounds",
+              title:"Four things that matter more than hype",
+              body:"If I restarted college today, these are the curves I would optimize every week - not random tutorials, not stack collecting, not last-minute panic."
+            })}
+            ${cardGrid([
+              {
+                title:"Fundamentals",
+                body:"DSA, OS, DBMS, networks, and one strong language. Interview depth still rests on these basics.",
+                meta:"Understand why things work, not just the pattern name.",
+                accent:"#67e8f9"
+              },
+              {
+                title:"Building",
+                body:"One or two projects with real constraints beat ten toy clones. Ship, break, learn, improve.",
+                meta:"Useful projects leave better resume lines than tutorial copies.",
+                accent:"#60a5fa"
+              },
+              {
+                title:"Communication",
+                body:"Explain tradeoffs, narrate thought process, write clearly, and ask better questions.",
+                meta:"This is what makes an interview feel calm instead of chaotic.",
+                accent:"#fbbf24"
+              },
+              {
+                title:"Consistency",
+                body:"Small daily reps outlast short bursts of motivation. This is the least glamorous edge and the most reliable one.",
+                meta:"Showing up on day 187 matters more than being intense on day 3.",
+                accent:"#34d399"
+              }
+            ], "two", 0.28)}
+          </div>
+          <aside class="glass-card glass-card--spotlight" data-reveal style="--delay:.34s; --card-accent:var(--accent-2);">
+            <span class="glass-card__eyebrow">Operating system</span>
+            <h3 class="glass-card__title">1 hour x 300 beats 10 hours x 30</h3>
+            <p class="glass-card__body">Small daily reps turn into interview depth, shipping muscle, and confidence under pressure.</p>
+            ${miniList([
+              "Track streaks, not moods.",
+              "Build one real project per semester.",
+              "Teach what you learn to lock it in.",
+              "Pick one main stack and go deep before you go wide."
+            ], 0.46, false)}
+            <p class="glass-card__meta">Consistency is the least exciting edge - and usually the most decisive one.</p>
+          </aside>
+        </div>
+      `
+    },
+    {
+      id:"project-rubric",
+      navLabel:"Projects",
+      chapter:"Practical Help",
+      plainTitle:"What good student projects actually look like",
+      center:false,
+      theme:["#34d399", "#60a5fa", "rgba(52,211,153,0.18)"],
+      note:"Turn this into a mini workshop. Ask them to score one of their own projects against these four filters. Most students immediately see where their projects are too shallow.",
+      body:`
+        ${sectionHeader({
+          eyebrow:"Project filter",
+          title:"What good student projects actually look like",
+          body:"A project becomes valuable when it solves a visible problem, goes beyond a tutorial, gets shipped, and can be explained clearly."
+        })}
+        ${cardGrid([
+          {
+            title:"Useful",
+            body:"Someone should understand why it exists in one sentence. Real users are best, but even one believable use case matters.",
+            accent:"#34d399"
+          },
+          {
+            title:"Deeper than CRUD",
+            body:"There should be one real challenge: auth, state, performance, search, caching, analytics, or workflow complexity.",
+            accent:"#60a5fa"
+          },
+          {
+            title:"Shipped",
+            body:"A deployed link, demo video, screenshots, or live walkthrough is more persuasive than a local project folder.",
+            accent:"#fbbf24"
+          },
+          {
+            title:"Explained",
+            body:"The README should state the problem, stack, tradeoffs, and what you learned. Clarity is part of engineering.",
+            accent:"#67e8f9"
+          }
+        ], "two", 0.28)}
+        <div class="split">
+          <div class="glass-card" data-reveal style="--delay:.58s; --card-accent:var(--accent-2);">
+            <span class="glass-card__eyebrow">60-second project test</span>
+            ${checklist([
+              "Can I explain the problem in one clear sentence?",
+              "Did I make at least one meaningful technical tradeoff?",
+              "Can someone see or use the result without installing everything locally?",
+              "Would I still include this project if I had only two slots on my resume?"
+            ], 0.66, false)}
+          </div>
+          <div class="callout" data-reveal style="--delay:.72s"><strong>Better than ten toy projects:</strong> two sharp projects with proof, tradeoffs, and honest explanations.</div>
+        </div>
+      `
+    },
+    {
+      id:"signal",
+      navLabel:"Signal",
+      chapter:"Visible Proof",
+      plainTitle:"Build proof before you need it",
+      center:false,
+      theme:["#60a5fa", "#8b5cf6", "rgba(96,165,250,0.18)"],
+      note:"Frame this as a layered system. Resume alone is weak. Visible proof across several channels is what changes outcomes.",
+      body:`
+        <div class="split">
+          <div>
+            ${sectionHeader({
+              eyebrow:"Signal stack",
+              title:"Build proof before you need it",
+              body:"When your college brand does not do the talking, your public proof has to. Think in layers, not in a single resume line."
+            })}
+            ${signalStack([
+              {
+                width:"68%",
+                kicker:"Top layer",
+                title:"Trust signal",
+                body:"Internships, open source, leadership, or any evidence that other people trusted you with real work."
+              },
+              {
+                width:"76%",
+                kicker:"Relationship layer",
+                title:"Network signal",
+                body:"Alumni conversations, LinkedIn consistency, and warm paths that turn your name from cold to familiar."
+              },
+              {
+                width:"84%",
+                kicker:"Public layer",
+                title:"GitHub signal",
+                body:"Pinned repositories, screenshots, deployed demos, and README files that explain what you built and why."
+              },
+              {
+                width:"92%",
+                kicker:"Project layer",
+                title:"Builder signal",
+                body:"Two or three sharp projects with depth, tradeoffs, and evidence that you can finish what you start."
+              },
+              {
+                width:"100%",
+                kicker:"Base layer",
+                title:"Core signal",
+                body:"DSA and CS fundamentals. Without this base, the rest looks decorative under interview pressure."
+              }
+            ], 0.28)}
+          </div>
+          <aside class="glass-card glass-card--spotlight" data-reveal style="--delay:.34s; --card-accent:var(--accent-2);">
+            <span class="glass-card__eyebrow">Fast recruiter scan</span>
+            <h3 class="glass-card__title">What gets noticed in under a minute</h3>
+            ${checklist([
+              "A GitHub profile with pinned work and clean README files.",
+              "Two or three projects with depth, users, or useful constraints.",
+              "Evidence of problem solving: DSA, contests, or sharp engineering write-ups.",
+              "A LinkedIn profile that shows motion, not silence.",
+              "Communication that makes you look coachable and easy to work with."
+            ], 0.46, false)}
+            <p class="glass-card__meta">Better than ten weak projects: two sharp ones with substance, screenshots, and clarity.</p>
+          </aside>
+        </div>
+      `
+    },
+    {
+      id:"resume-callback",
+      navLabel:"Resume",
+      chapter:"Practical Help",
+      plainTitle:"Make your resume sound like work, not wishful thinking",
+      center:false,
+      theme:["#67e8f9", "#60a5fa", "rgba(103,232,249,0.18)"],
+      note:"Read the weak version first, then the stronger version. Emphasize scope, proof, and outcomes over vague technology soup.",
+      body:`
+        ${sectionHeader({
+          eyebrow:"Resume practical",
+          title:"Make your resume sound like work, not wishful thinking",
+          body:"Recruiters remember scope, evidence, and outcomes. They do not remember vague claims that sound like copied project descriptions."
+        })}
+        ${comparePanels(
+          {
+            label:"Weak version",
+            title:"What most student resumes say",
+            items:[
+              "Worked on hostel management system using React and Node.",
+              "Solved 300+ DSA problems on coding platforms.",
+              "Participated in hackathons and coding contests."
+            ]
+          },
+          {
+            label:"Stronger version",
+            title:"What a recruiter actually remembers",
+            items:[
+              "Built hostel issue tracker in React + Node used by 120+ students; added status workflow and notifications that made follow-up easier for wardens.",
+              "Solved 300+ problems focused on trees, graphs, and DP; cleared timed OA mock sets at medium difficulty.",
+              "Reached hackathon finals by shipping a working demo, presenting tradeoffs, and collaborating in a 4-person team."
+            ]
+          },
+          0.28
+        )}
+        ${cardGrid([
+          {
+            title:"Lead with signal",
+            body:"Put the strongest project, internship, or achievement in the top third of the page.",
+            accent:"#67e8f9"
+          },
+          {
+            title:"Use proof, not adjectives",
+            body:"Prefer numbers, scope, users, performance, or clear outcomes over words like 'innovative' and 'passionate'.",
+            accent:"#60a5fa"
+          },
+          {
+            title:"Keep it scannable",
+            body:"One page, strong bullets, no clutter, no dense paragraphs, no meaningless bars or stars.",
+            accent:"#34d399"
+          }
+        ], "three", 0.56)}
+      `
+    },
+    {
+      id:"networking-scripts",
+      navLabel:"Network",
+      chapter:"Practical Help",
+      plainTitle:"Networking works better when the ask is specific",
+      center:false,
+      theme:["#8b5cf6", "#67e8f9", "rgba(139,92,246,0.18)"],
+      note:"Say this plainly: networking is not begging. It is respectful outreach after doing some homework. Show that a sharp ask gets better answers than a generic plea.",
+      body:`
+        ${sectionHeader({
+          eyebrow:"Outreach scripts",
+          title:"Networking works better when the ask is specific",
+          body:"Most outreach fails because it is vague, lazy, or instantly transactional. Good outreach shows context, proof of effort, and a sharp ask."
+        })}
+        ${cardGrid([
+          {
+            eyebrow:"Cold outreach",
+            title:"Message an alumnus or engineer",
+            body:"<span style=\"font-family:'JetBrains Mono',monospace;font-size:0.78rem;line-height:1.75;color:var(--text-soft)\">Hi [Name], I am a 3rd-year CSE student at NIT Mizoram. I saw you work on [team/domain]. I am trying to improve in [specific area] and already built [project/proof]. Would you be open to a 10-minute call next week?</span>",
+            meta:"Use when you want guidance, not an instant referral.",
+            accent:"#8b5cf6"
+          },
+          {
+            eyebrow:"Follow-up",
+            title:"If there is no reply",
+            body:"<span style=\"font-family:'JetBrains Mono',monospace;font-size:0.78rem;line-height:1.75;color:var(--text-soft)\">Hi [Name], just following up in case this got buried. No worries if your schedule is full. Even one short suggestion on [topic] would help me a lot.</span>",
+            meta:"Follow up once. Then move on politely.",
+            accent:"#67e8f9"
+          },
+          {
+            eyebrow:"After the call",
+            title:"Close the loop well",
+            body:"<span style=\"font-family:'JetBrains Mono',monospace;font-size:0.78rem;line-height:1.75;color:var(--text-soft)\">Thank you again. I am going to act on your advice about [specific point]. I will send a quick update after I finish [resume/project/applications].</span>",
+            meta:"People help more when you actually implement the advice.",
+            accent:"#34d399"
+          }
+        ], "three", 0.28)}
+        <div class="callout" data-reveal style="--delay:.62s"><strong>Do not start with:</strong> "Please refer me." Start with proof of work and a better question.</div>
+      `
+    },
+    {
+      id:"portfolio-makeover",
+      navLabel:"Portfolio",
+      chapter:"Practical Help",
+      plainTitle:"Portfolio makeover in one evening",
+      center:false,
+      theme:["#60a5fa", "#34d399", "rgba(96,165,250,0.18)"],
+      note:"Make this feel achievable. Students often think portfolio polish is huge work when in reality one focused evening can improve their public signal dramatically.",
+      body:`
+        ${sectionHeader({
+          eyebrow:"Fast win",
+          title:"Portfolio makeover in one evening",
+          body:"Your public profile can get materially better in a few hours if you focus on clarity instead of building something new."
+        })}
+        ${cardGrid([
+          {
+            title:"Pin the right repos",
+            body:"Choose 4-6 repositories that best represent depth, not just recency. Hide noisy or half-finished work.",
+            accent:"#60a5fa"
+          },
+          {
+            title:"Fix the README",
+            body:"Add the problem, features, stack, screenshots, demo link, and what tradeoffs you made.",
+            accent:"#34d399"
+          },
+          {
+            title:"Show the product",
+            body:"A screenshot, GIF, Loom demo, or deployed URL helps a recruiter understand the work instantly.",
+            accent:"#67e8f9"
+          },
+          {
+            title:"Show your engineering",
+            body:"Mention architecture choices, testing, performance decisions, or why you changed one design over another.",
+            accent:"#fbbf24"
+          }
+        ], "two", 0.28)}
+        <div class="callout" data-reveal style="--delay:.6s"><strong>A recruiter should understand your best project in 20 seconds.</strong> If they cannot, your portfolio is still too vague.</div>
+      `
+    },
+    {
+      id:"off-campus",
+      navLabel:"Funnel",
+      chapter:"Hiring Reality",
+      plainTitle:"The off-campus path is real",
+      center:false,
+      theme:["#fbbf24", "#fb923c", "rgba(251,191,36,0.18)"],
+      note:"Be direct. Students like this often need permission to stop waiting for campus magic and start playing the real market.",
+      body:`
+        ${sectionHeader({
+          eyebrow:"Hiring reality",
+          title:"The off-campus path is real - and it is the path for most students like us",
+          body:"You do not need a target-campus badge to clear the same bar. You need timing, volume, and readiness."
+        })}
+        ${flowSteps([
+          {
+            title:"Apply early",
+            body:"Start 6 months before you want the role. Waiting until final-year panic is too late."
+          },
+          {
+            title:"Resume screen",
+            body:"A strong signal stack turns this from a lottery into a filter you can survive."
+          },
+          {
+            title:"Online assessment",
+            body:"This is usually where fundamentals and repetition start paying rent."
+          },
+          {
+            title:"Interview loop",
+            body:"Three or four rounds that test thinking, communication, and recovery."
+          },
+          {
+            title:"Offer",
+            body:"Same role, same bar, same salary. Off-campus is not a lesser path."
+          }
+        ], 0.28)}
+        <div class="spacer-sm"></div>
+        ${metricStrip([
+          {
+            count:60,
+            suffix:"+",
+            label:"Applications sent",
+            meta:"Volume is part of the game.",
+            color:"var(--white)"
+          },
+          {
+            count:15,
+            label:"OA invites",
+            meta:"A small yes rate is normal.",
+            color:"var(--accent)"
+          },
+          {
+            count:6,
+            label:"Interview loops",
+            meta:"Each one teaches you something useful.",
+            color:"var(--white)"
+          },
+          {
+            value:"2-3",
+            label:"Offers",
+            meta:"Persistence plus preparation.",
+            color:"var(--green)"
+          }
+        ], 0.48)}
+        ${cardGrid([
+          {
+            title:"Same role. Same bar. Same salary.",
+            body:"The interviewer is not running a weaker process because you came from a smaller campus.",
+            accent:"#67e8f9"
+          },
+          {
+            title:"Apply before you feel fully ready",
+            body:"Interview skill grows through real loops. Readiness improves faster when the process becomes real.",
+            accent:"#fbbf24"
+          },
+          {
+            title:"Volume is math, not failure",
+            body:"If the hit rate is low, the response is more reps, stronger signal, and a longer runway - not shame.",
+            accent:"#fb923c"
+          }
+        ], "three", 0.72)}
+      `
+    },
+    {
+      id:"application-tracker",
+      navLabel:"Tracker",
+      chapter:"Practical Help",
+      plainTitle:"Run your applications like an engineering pipeline",
+      center:false,
+      theme:["#fbbf24", "#67e8f9", "rgba(251,191,36,0.18)"],
+      note:"Tell them that systems reduce emotional noise. If they do not track applications, they will overestimate failure and underestimate progress.",
+      body:`
+        ${sectionHeader({
+          eyebrow:"Pipeline thinking",
+          title:"Run your applications like an engineering pipeline",
+          body:"When applications live only in your head, emotion distorts the process. A simple tracker turns chaos into feedback."
+        })}
+        ${roadmap([
+          {
+            year:"01",
+            title:"Source",
+            items:[
+              "Company, role, link, and deadline",
+              "Referral or alumnus contact if any",
+              "Priority level"
+            ]
+          },
+          {
+            year:"02",
+            title:"Status",
+            items:[
+              "Applied, OA, interview, reject, offer",
+              "Last updated date",
+              "Next action"
+            ]
+          },
+          {
+            year:"03",
+            title:"Proof",
+            items:[
+              "Resume version used",
+              "Projects highlighted",
+              "Notes on what matched the role"
+            ]
+          },
+          {
+            year:"04",
+            title:"Review",
+            items:[
+              "What worked or failed",
+              "What to improve before next loop",
+              "When to retry or follow up"
+            ]
+          }
+        ], 0.28)}
+        <div class="callout" data-reveal style="--delay:.62s"><strong>If it is not tracked, it is harder to learn from.</strong> Systems make persistence easier when emotions get noisy.</div>
+      `
+    },
+    {
+      id:"interviews",
+      navLabel:"Interview",
+      chapter:"Interview Playbook",
+      plainTitle:"Strong interviews look like clear thinking",
+      center:false,
+      theme:["#67e8f9", "#fbbf24", "rgba(103,232,249,0.18)"],
+      note:"Make interviews feel learnable. Stress coachability and narration, not mythical genius.",
+      body:`
+        ${sectionHeader({
+          eyebrow:"Interview playbook",
+          title:"Strong interviews look more like clear thinking than raw genius",
+          body:"Interviewers are trying to understand how you reason, how you recover, and whether they would trust you on a team."
+        })}
+        ${cardGrid([
+          {
+            eyebrow:"Round 0",
+            title:"Online assessment",
+            body:"Two or three coding problems in a fixed window. Repetition matters more than surprise.",
+            meta:"Prep: arrays, strings, trees, graphs, dynamic programming.",
+            accent:"#67e8f9"
+          },
+          {
+            eyebrow:"Rounds 1-2",
+            title:"DSA deep dive",
+            body:"Clarify. Brute force. Optimize. Code. Test. The interviewer is watching your thought process.",
+            meta:"Narration is a real skill. Practice it.",
+            accent:"#60a5fa"
+          },
+          {
+            eyebrow:"Round 3",
+            title:"System design lite",
+            body:"For new grads this is smaller in scope: data model, APIs, storage, caching, scale basics.",
+            meta:"Know the building blocks, not magic words.",
+            accent:"#fbbf24"
+          },
+          {
+            eyebrow:"Round 4",
+            title:"Behavioral and hiring manager",
+            body:"STAR stories around failure, conflict, leadership, learning, and impact still matter a lot.",
+            meta:"Preparation here prevents vague answers.",
+            accent:"#34d399"
+          }
+        ], "two", 0.28)}
+        <div class="split">
+          <div class="glass-card" data-reveal style="--delay:.64s; --card-accent:var(--accent-2);">
+            <span class="glass-card__eyebrow">Behavior that compounds</span>
+            ${checklist([
+              "Clarify inputs before coding.",
+              "Say the brute force first, then optimize.",
+              "Narrate tradeoffs and edge cases.",
+              "Test with examples and take hints gracefully."
+            ], 0.72, false)}
+          </div>
+          <div class="callout" data-reveal style="--delay:.72s"><strong>Coachable beats polished.</strong> Clear reasoning and calm recovery beat a perfect but silent answer.</div>
+        </div>
+      `
+    },
+    {
+      id:"story-bank",
+      navLabel:"Stories",
+      chapter:"Practical Help",
+      plainTitle:"Build a story bank before interviews begin",
+      center:false,
+      theme:["#34d399", "#fbbf24", "rgba(52,211,153,0.18)"],
+      note:"This is one of the most practical slides in the deck. Tell them to write these stories down tonight while details are still sharp and reusable.",
+      body:`
+        ${sectionHeader({
+          eyebrow:"Behavioral prep",
+          title:"Build a story bank before interviews begin",
+          body:"Do not wait for the interview question to remember your examples. Prepare a bank of stories that you can adapt quickly with the STAR structure."
+        })}
+        ${cardGrid([
+          {
+            title:"Hard bug",
+            body:"A frustrating technical problem, how you diagnosed it, and what changed because of your fix.",
+            accent:"#34d399"
+          },
+          {
+            title:"Team conflict",
+            body:"A disagreement, how you handled it, and what you learned about communication.",
+            accent:"#67e8f9"
+          },
+          {
+            title:"Leadership",
+            body:"A time you drove action without waiting for permission or a formal title.",
+            accent:"#8b5cf6"
+          },
+          {
+            title:"Failure",
+            body:"A mistake, rejection, or bad decision - and how you changed after it.",
+            accent:"#fb7185"
+          },
+          {
+            title:"Ownership",
+            body:"A situation where you saw a gap, stepped up, and carried something through.",
+            accent:"#fbbf24"
+          },
+          {
+            title:"Proud win",
+            body:"A project, competition, or moment where your work had visible impact.",
+            accent:"#60a5fa"
+          }
+        ], "three", 0.28)}
+        <div class="callout" data-reveal style="--delay:.66s"><strong>One good story can answer many questions.</strong> The trick is not memorizing scripts - it is remembering the facts, actions, and outcomes clearly.</div>
+      `
+    },
+    {
+      id:"unstuck-script",
+      navLabel:"Recovery",
+      chapter:"Practical Help",
+      plainTitle:"What to say when you get stuck in an interview",
+      center:false,
+      theme:["#67e8f9", "#fb923c", "rgba(103,232,249,0.18)"],
+      note:"Role-play this if possible. The point is to prove that getting stuck does not have to look like freezing.",
+      body:`
+        ${sectionHeader({
+          eyebrow:"Recovery script",
+          title:"What to say when you get stuck in an interview",
+          body:"Getting stuck is normal. What matters is whether you stay communicative, structured, and coachable."
+        })}
+        ${cardGrid([
+          {
+            title:"1. Pause and summarize",
+            body:"\"Let me summarize where I am so I do not lose the thread.\"",
+            accent:"#67e8f9"
+          },
+          {
+            title:"2. State the current approach",
+            body:"\"My current idea is X because it improves over the brute force by...\"",
+            accent:"#60a5fa"
+          },
+          {
+            title:"3. Ask one sharp question",
+            body:"\"Can I confirm whether we should optimize for memory or time here?\"",
+            accent:"#fbbf24"
+          },
+          {
+            title:"4. Re-test with an example",
+            body:"\"Let me walk one input through this to see where it breaks.\"",
+            accent:"#fb923c"
+          }
+        ], "two", 0.28)}
+        <div class="callout" data-reveal style="--delay:.62s"><strong>Silence feels riskier than imperfect reasoning.</strong> Stay visible, structured, and open to hints.</div>
+      `
+    },
+    {
+      id:"microsoft",
+      navLabel:"Microsoft",
+      chapter:"Big Company Value",
+      plainTitle:"Why Microsoft matters",
+      center:false,
+      theme:["#60a5fa", "#34d399", "rgba(96,165,250,0.18)"],
+      note:"Keep this grounded: scale matters, but so do learning density, career mobility, and role variety.",
+      body:`
+        ${sectionHeader({
+          eyebrow:"Why Microsoft",
+          title:"Big-company value is not just brand. It is scale, learning density, and career surface area.",
+          body:"Microsoft is compelling because it lets you work at global scale while still moving across products, roles, and problem types."
+        })}
+        ${metricStrip([
+          {
+            count:220,
+            suffix:"K+",
+            label:"Employees globally",
+            meta:"Large enough to expose many problem spaces.",
+            color:"var(--accent)"
+          },
+          {
+            count:20,
+            suffix:"K+",
+            label:"Engineers in India",
+            meta:"India is core engineering, not an afterthought.",
+            color:"var(--white)"
+          },
+          {
+            count:400,
+            suffix:"M+",
+            label:"M365 users",
+            meta:"Real work reaches real scale.",
+            color:"var(--green)"
+          },
+          {
+            count:12,
+            suffix:"+",
+            label:"Major product families",
+            meta:"Lots of internal movement and depth.",
+            color:"var(--gold)"
+          }
+        ], 0.28)}
+        ${cardGrid([
+          {
+            title:"Software engineering",
+            body:"Feature work, platform systems, performance, reliability, and user-facing product engineering.",
+            accent:"#67e8f9"
+          },
+          {
+            title:"Program and product",
+            body:"Shaping the what and why - customer needs, scope, roadmap, and product quality.",
+            accent:"#60a5fa"
+          },
+          {
+            title:"Data and applied AI",
+            body:"Experimentation, evaluation, models, and workflows that turn data into product decisions.",
+            accent:"#34d399"
+          },
+          {
+            title:"Design, research, and reliability",
+            body:"Strong products need interaction design, research, infrastructure depth, and operational calm.",
+            accent:"#fbbf24"
+          }
+        ], "four", 0.56)}
+      `
+    },
+    {
+      id:"belonging",
+      navLabel:"Belonging",
+      chapter:"Motivation",
+      plainTitle:"You belong in ambitious rooms",
+      center:true,
+      theme:["#8b5cf6", "#67e8f9", "rgba(139,92,246,0.18)"],
+      note:"Speak directly to impostor syndrome here. The bar is real, but it is not reserved for people from a mythical perfect background.",
+      body:`
+        ${sectionHeader({
+          eyebrow:"A belief worth keeping",
+          title:"You belong in ambitious rooms",
+          body:"The first time you enter a bigger room, it may feel like everyone else got a cleaner path. Usually they did not. They just carried their uncertainty more quietly.",
+          center:true,
+          wide:true
+        })}
+        <div class="quote-block" data-reveal style="--delay:.26s">Ambitious rooms are not for a special bloodline. They are for people who keep learning, keep shipping, and keep recovering faster.</div>
+        ${cardGrid([
+          {
+            title:"Curiosity belongs there",
+            body:"If you ask better questions and keep learning, you are already doing what strong engineers do.",
+            accent:"#8b5cf6"
+          },
+          {
+            title:"Work ethic belongs there",
+            body:"Quiet, repeated effort often beats louder confidence that is not backed by depth.",
+            accent:"#67e8f9"
+          },
+          {
+            title:"Coachability belongs there",
+            body:"The ability to take feedback well is one of the clearest signals of long-term growth.",
+            accent:"#34d399"
+          }
+        ], "three", 0.48)}
+      `
+    },
+    {
+      id:"ai-native",
+      navLabel:"AI",
+      chapter:"AI-Native Work",
+      plainTitle:"Use AI as a force multiplier",
+      center:false,
+      theme:["#34d399", "#67e8f9", "rgba(52,211,153,0.18)"],
+      note:"Avoid hype. The point is that AI changes workflow speed, not the need for precision, systems thinking, or verification.",
+      body:`
+        ${sectionHeader({
+          eyebrow:"AI-native engineering",
+          title:"Use AI as a force multiplier, not an escape hatch",
+          body:"AI should shorten the path to a first draft, a debugging hypothesis, or a learning loop. It should not remove your responsibility for understanding or judgment."
+        })}
+        ${comparePanels(
+          {
+            label:"Without AI",
+            title:"Slower loops and fragmented context",
+            items:[
+              "Google syntax, then bounce between docs, forums, and trial-and-error.",
+              "Start from a blank file more often than you should.",
+              "Debug in isolation with weaker hypotheses.",
+              "Spend too much energy on boilerplate instead of tradeoffs."
+            ]
+          },
+          {
+            label:"AI-native workflow",
+            title:"Faster drafts and sharper feedback loops",
+            items:[
+              "Generate a first pass quickly, then improve structure and correctness yourself.",
+              "Use conversational debugging with full context from your codebase.",
+              "Summarize documentation faster and compare alternative approaches.",
+              "Spend more time on reasoning, architecture, and quality."
+            ]
+          },
+          0.28
+        )}
+        <div class="split">
+          <div class="callout" data-reveal style="--delay:.5s"><strong>The meta-skill is precise thinking.</strong> The better you can describe the system, the constraints, and the edge cases, the more AI amplifies you.</div>
+          <div>
+            <div class="panel-label" data-reveal style="--delay:.56s">Use these now</div>
+            ${tagRow([
+              "GitHub Copilot",
+              "VS Code",
+              "GitHub Student Developer Pack",
+              "Microsoft Learn",
+              "Azure for Students",
+              "LeetCode",
+              "CS50"
+            ], 0.62)}
+          </div>
+        </div>
+      `
+    },
+    {
+      id:"ai-learning",
+      navLabel:"Prompts",
+      chapter:"Practical Help",
+      plainTitle:"Use AI to learn, not to outsource your brain",
+      center:false,
+      theme:["#34d399", "#60a5fa", "rgba(52,211,153,0.18)"],
+      note:"Show practical prompting habits here. The goal is not 'best prompts' but better learning loops: explain, critique, compare, and simulate.",
+      body:`
+        ${sectionHeader({
+          eyebrow:"Practical AI usage",
+          title:"Use AI to learn, not to outsource your brain",
+          body:"The strongest students use AI to compress feedback loops while keeping ownership of reasoning, debugging, and quality."
+        })}
+        ${comparePanels(
+          {
+            label:"Weak habits",
+            title:"How AI makes you weaker",
+            items:[
+              "Copy solutions without understanding the tradeoffs.",
+              "Paste bugs without reading the error or reproducing the issue.",
+              "Ask for full answers instead of smaller learning steps.",
+              "Trust output without testing or explanation."
+            ]
+          },
+          {
+            label:"Better habits",
+            title:"How AI makes you stronger",
+            items:[
+              "Ask it to explain why your approach fails on one test case.",
+              "Use it to critique your resume bullet, README, or design choice.",
+              "Simulate interview follow-ups and ask for harder variants.",
+              "Request comparisons: why option A over option B under this constraint?"
+            ]
+          },
+          0.28
+        )}
+        <div>
+          <div class="panel-label" data-reveal style="--delay:.5s">Prompts worth using</div>
+          ${tagRow([
+            "Explain this error in simple terms",
+            "Critique this resume bullet",
+            "Give me 3 harder follow-up questions",
+            "Review this README for clarity",
+            "Compare two design options",
+            "Generate test cases I missed"
+          ], 0.58)}
+        </div>
+      `
+    },
+    {
+      id:"roadmap",
+      navLabel:"Roadmap",
+      chapter:"Year-by-Year Plan",
+      plainTitle:"What to optimize in each year",
+      center:false,
+      theme:["#8b5cf6", "#67e8f9", "rgba(139,92,246,0.18)"],
+      note:"Tell every year what matters now. This slide works best when you point at one column per audience segment.",
+      body:`
+        ${sectionHeader({
+          eyebrow:"Roadmap",
+          title:"What to optimize in each year",
+          body:"If you are ahead of your year, borrow from the next column. If you are behind, start with the smallest durable habit you can keep."
+        })}
+        ${roadmap([
+          {
+            year:"1st",
+            title:"Build foundations",
+            items:[
+              "Pick one language: C++ or Python.",
+              "Learn arrays, strings, recursion, and basic Git.",
+              "Set up GitHub and push even small work.",
+              "Join or start a serious coding circle."
+            ]
+          },
+          {
+            year:"2nd",
+            title:"Build real things",
+            items:[
+              "Move from tutorials to projects with constraints.",
+              "Practice DSA every week, not once a month.",
+              "Try hackathons and team builds.",
+              "Write one strong README for every project you keep."
+            ]
+          },
+          {
+            year:"3rd",
+            title:"Get interview ready",
+            items:[
+              "Daily DSA becomes non-negotiable.",
+              "Study system design basics and common interview patterns.",
+              "Get one internship or strong equivalent signal.",
+              "Sharpen LinkedIn and ask for feedback early."
+            ]
+          },
+          {
+            year:"4th",
+            title:"Execute and compound",
+            items:[
+              "Apply early and broadly on and off campus.",
+              "Prepare STAR stories and mock interviews.",
+              "Reach out to alumni, seniors, and hiring managers.",
+              "Keep shipping; late-stage silence weakens your profile."
+            ]
+          }
+        ], 0.28)}
+        <div class="callout" data-reveal style="--delay:.68s"><strong>Do not wait for final year to become visible.</strong> Visibility compounds when GitHub, projects, and conversations start early.</div>
+      `
+    },
+    {
+      id:"thirty-day-sprint",
+      navLabel:"Sprint",
+      chapter:"Practical Help",
+      plainTitle:"A 30-day sprint you can start tonight",
+      center:false,
+      theme:["#fbbf24", "#34d399", "rgba(251,191,36,0.18)"],
+      note:"This is the slide students should photograph. Keep it concrete. The goal is not huge ambition; it is visible movement within 30 days.",
+      body:`
+        ${sectionHeader({
+          eyebrow:"Immediate plan",
+          title:"A 30-day sprint you can start tonight",
+          body:"If you are overwhelmed, stop thinking about the next two years. Think about the next four weeks and make them visible."
+        })}
+        ${roadmap([
+          {
+            year:"W1",
+            title:"Reset your signal",
+            items:[
+              "Clean GitHub and LinkedIn",
+              "Choose your best 2 projects",
+              "Write or improve one README"
+            ]
+          },
+          {
+            year:"W2",
+            title:"Sharpen your depth",
+            items:[
+              "Daily DSA for 5-7 days",
+              "Review one CS subject you avoid",
+              "Fix one project weakness"
+            ]
+          },
+          {
+            year:"W3",
+            title:"Create visibility",
+            items:[
+              "Ship one visible feature or demo",
+              "Post one learning update",
+              "Reach out to 3 seniors or alumni"
+            ]
+          },
+          {
+            year:"W4",
+            title:"Pressure-test yourself",
+            items:[
+              "Do one mock OA or interview",
+              "Write 5 STAR stories",
+              "Apply to roles or internship leads"
+            ]
+          }
+        ], 0.28)}
+        <div class="callout" data-reveal style="--delay:.62s"><strong>Thirty focused days can change your confidence dramatically.</strong> Progress becomes believable when it turns visible.</div>
+      `
+    },
+    {
+      id:"habit",
+      navLabel:"Habit",
+      chapter:"Daily System",
+      plainTitle:"The 1-1-1 habit",
+      center:true,
+      theme:["#fbbf24", "#34d399", "rgba(251,191,36,0.18)"],
+      note:"End the advice section with a simple daily system. Simplicity is the point - students should remember it tomorrow.",
+      body:`
+        ${sectionHeader({
+          eyebrow:"Daily system",
+          title:"The 1-1-1 habit is simple on purpose",
+          body:"You do not need a complicated plan. You need a repeatable loop that keeps skill, shipping, and opportunity moving together.",
+          center:true,
+          wide:true
+        })}
+        ${habitGrid([
+          {
+            value:"1",
+            title:"Hour of DSA",
+            body:"Train the pattern-recognition and calm thinking that interviews still reward."
+          },
+          {
+            value:"1",
+            title:"Hour of building",
+            body:"Move one real project forward so your profile keeps gaining depth."
+          },
+          {
+            value:"1",
+            title:"Conversation",
+            body:"Talk to one senior, alumnus, peer, or recruiter so opportunity does not stay abstract."
+          }
+        ], 0.28)}
+        ${scoreboard([
+          {
+            title:"Every week",
+            body:"Ship one visible update - a commit, feature, fix, or demo."
+          },
+          {
+            title:"Every two weeks",
+            body:"Reach out to one alumnus, senior, or engineer with a sharp question."
+          },
+          {
+            title:"Every month",
+            body:"Reflect on what improved: one bug fixed, one concept learned, one system upgraded."
+          }
+        ], 0.6)}
+      `
+    },
+    {
+      id:"resource-map",
+      navLabel:"Resources",
+      chapter:"Practical Help",
+      plainTitle:"Resources that actually help",
+      center:false,
+      theme:["#60a5fa", "#34d399", "rgba(96,165,250,0.18)"],
+      note:"Keep this curated. The message is not 'collect resources'; it is 'go deeper with a few resources that actually work.'",
+      body:`
+        ${sectionHeader({
+          eyebrow:"Resource map",
+          title:"Resources that actually help",
+          body:"You do not need 40 bookmarks. You need a short stack of trustworthy resources that cover fundamentals, projects, interviews, and shipping."
+        })}
+        ${cardGrid([
+          {
+            title:"DSA",
+            body:"LeetCode, NeetCode, and contest archives are enough if you use them consistently.",
+            meta:"Focus on patterns, not random problem hoarding.",
+            accent:"#60a5fa"
+          },
+          {
+            title:"CS fundamentals",
+            body:"CS50, MIT OCW, and strong YouTube explanations can close a lot of conceptual gaps.",
+            meta:"Understand OS, DBMS, networks, and complexity again.",
+            accent:"#34d399"
+          },
+          {
+            title:"Projects and shipping",
+            body:"GitHub, VS Code, Azure for Students, and Loom are enough to build, deploy, and show work clearly.",
+            meta:"A demo plus README beats hidden effort.",
+            accent:"#67e8f9"
+          },
+          {
+            title:"Interview prep",
+            body:"Mock interviews, STAR story notes, and a small study group beat isolated panic.",
+            meta:"Repetition under slight pressure matters.",
+            accent:"#fbbf24"
+          }
+        ], "two", 0.28)}
+        ${tagRow([
+          "LeetCode",
+          "NeetCode",
+          "CS50",
+          "MIT OCW",
+          "GitHub",
+          "VS Code",
+          "Microsoft Learn",
+          "Azure for Students",
+          "Loom",
+          "GitHub Copilot"
+        ], 0.62)}
+      `
+    },
+    {
+      id:"practical-help",
+      navLabel:"Help",
+      chapter:"Practical Help",
+      plainTitle:"If you ask for help, send this",
+      center:false,
+      theme:["#67e8f9", "#8b5cf6", "rgba(103,232,249,0.18)"],
+      note:"Be explicit. Students often ask for help in ways that make it hard to help them. Show them how to ask better so seniors and alumni can respond faster.",
+      body:`
+        ${sectionHeader({
+          eyebrow:"How to ask well",
+          title:"If you ask for help, send this",
+          body:"Good help requests are easy to respond to. They show context, effort already taken, and a specific next ask."
+        })}
+        <div class="split">
+          <div class="glass-card" data-reveal style="--delay:.28s; --card-accent:var(--accent);">
+            <span class="glass-card__eyebrow">What to include</span>
+            ${checklist([
+              "Your year, branch, and current target: internship, off-campus role, project review, resume feedback.",
+              "One or two links: resume, GitHub, LinkedIn, or the specific project you want reviewed.",
+              "What you have already done so far so the other person does not have to guess your effort level.",
+              "One sharp ask: review these bullets, suggest next 3 steps, or help me improve this project."
+            ], 0.36, false)}
+          </div>
+          <div class="glass-card glass-card--spotlight" data-reveal style="--delay:.36s; --card-accent:var(--accent-2);">
+            <span class="glass-card__eyebrow">A better ask</span>
+            <p class="glass-card__body"><span style="font-family:'JetBrains Mono',monospace;font-size:0.8rem;line-height:1.8;color:var(--text-soft)">Hi Ankur, I am a 3rd-year CSE student at NIT Mizoram aiming for product internships. I have attached my resume and GitHub. I have solved 220 DSA problems and built two projects, but I am not sure which one to lead with. If you have 10 minutes, could you suggest the top 3 changes I should make?</span></p>
+            <p class="glass-card__meta">Specific asks get specific help.</p>
+          </div>
+        </div>
+      `
+    },
+    {
+      id:"closing",
+      navLabel:"Closing",
+      chapter:"Closing",
+      plainTitle:"Keep moving",
+      center:true,
+      theme:["#67e8f9", "#8b5cf6", "rgba(103,232,249,0.18)"],
+      note:"Finish warm and credible. Offer a door forward: reach out, ask for feedback, keep moving.",
+      body:`
+        <div class="center-copy">
+          <div class="eyebrow" data-reveal style="--delay:.05s">Closing thought</div>
+          <h2 class="heading heading--wide" data-reveal style="--delay:.12s">You do not need a perfect roadmap. You need motion.</h2>
+        </div>
+        <div class="quote-block" data-reveal style="--delay:.22s">When I sat where you are, I did not know anyone at Microsoft. I did not have a guaranteed path. I kept showing up, learning in public, and staying in the game long enough for the path to appear.</div>
+        <div class="callout" data-reveal style="--delay:.34s; max-width:46rem; margin:0 auto; text-align:center;"><strong>You already have more leverage than I had.</strong> Better tools, easier access to knowledge, stronger AI assistants, and now one more alumnus you can reach out to. Use that well.</div>
+        <div class="contact-row">
+          <div class="contact-card" data-reveal style="--delay:.42s"><span class="contact-card__dot"></span>LinkedIn - Ankur Singh</div>
+          <div class="contact-card" data-reveal style="--delay:.48s"><span class="contact-card__dot"></span>Email - ankusin@microsoft.com</div>
+        </div>
+        <p class="lead" data-reveal style="--delay:.56s">Thank you, NIT Mizoram. Reach out for resume feedback, project review, or the next push.</p>
+      `
+    }
+  ];
+
+  function renderSlide(slide, index){
+    return `
+      <section class="slide" id="${slide.id}" aria-hidden="true" style="--accent:${slide.theme[0]}; --accent-2:${slide.theme[1]}; --accent-soft:${slide.theme[2]};">
+        <div class="slide__shell">
+          <div class="slide__number">${String(index + 1).padStart(2, "0")}</div>
+          ${frame(slide.chapter, slide.body, slide.center)}
+        </div>
+      </section>
+    `;
+  }
+
+  function renderRailButton(slide, index){
+    return `
+      <button class="rail__button" type="button" data-index="${index}" style="--accent:${slide.theme[0]};" aria-label="Go to ${slide.navLabel}">
+        <span class="rail__label">${slide.navLabel}</span>
+        <span class="rail__dot" aria-hidden="true"></span>
+      </button>
+    `;
+  }
+
+  deckEl.innerHTML = slides.map(renderSlide).join("");
+  railEl.innerHTML = slides.map(renderRailButton).join("");
+  totalSlidesEl.textContent = String(slides.length).padStart(2, "0");
+
+  const slideEls = Array.from(document.querySelectorAll(".slide"));
+  const railButtons = Array.from(document.querySelectorAll(".rail__button"));
+  const state = {
+    index:-1,
+    notesOpen:false,
+    wheelLocked:false,
+    touchX:0,
+    touchY:0
+  };
+  let fitFrame = null;
+
+  function fitSlide(slideEl){
+    if(!slideEl) return;
+    const shell = slideEl.querySelector(".slide__shell");
+    const frame = slideEl.querySelector(".slide__frame");
+    if(!shell || !frame) return;
+
+    const shellRect = shell.getBoundingClientRect();
+    let scale = 1;
+
+    frame.style.transform = "none";
+
+    for(let attempt = 0; attempt < 6; attempt += 1){
+      frame.style.zoom = String(scale);
+      const frameRect = frame.getBoundingClientRect();
+      const rawRatio = Math.min(
+        1,
+        shellRect.width / Math.max(frameRect.width, 1),
+        shellRect.height / Math.max(frameRect.height, 1)
+      );
+
+      if(rawRatio >= 0.999){
+        break;
+      }
+
+      const ratio = rawRatio * (attempt === 0 ? 0.985 : 0.99);
+      scale = Math.max(scale * ratio, 0.42);
+    }
+
+    if(scale < 1){
+      scale *= 0.998;
+      frame.style.zoom = String(scale);
+    }
+
+    const finalRect = frame.getBoundingClientRect();
+    const finalRatio = Math.min(
+      1,
+      shellRect.width / Math.max(finalRect.width, 1),
+      shellRect.height / Math.max(finalRect.height, 1)
+    );
+
+    if(finalRatio < 0.999){
+      scale = Math.max(scale * finalRatio * 0.99, 0.42);
+      frame.style.zoom = String(scale);
+    }
+
+    frame.dataset.fitScale = frame.style.zoom;
+  }
+
+  function queueFitSlides(){
+    if(fitFrame !== null) cancelAnimationFrame(fitFrame);
+    slideEls.forEach(fitSlide);
+    fitFrame = requestAnimationFrame(() => {
+      slideEls.forEach(fitSlide);
+      fitFrame = null;
+    });
+  }
+
+  function applyTheme(slide){
+    document.documentElement.style.setProperty("--accent-global-1", slide.theme[0]);
+    document.documentElement.style.setProperty("--accent-global-2", slide.theme[1]);
+  }
+
+  function animateCounter(node){
+    if(node.dataset.done === "true") return;
+    const target = Number(node.dataset.count);
+    const prefix = node.dataset.prefix || "";
+    const suffix = node.dataset.suffix || "";
+    const startedAt = performance.now();
+    const duration = 1100;
+
+    function tick(now){
+      const progress = Math.min((now - startedAt) / duration, 1);
+      const value = Math.round(target * progress);
+      node.textContent = `${prefix}${value}${suffix}`;
+      if(progress < 1){
+        requestAnimationFrame(tick);
+      }else{
+        node.dataset.done = "true";
+      }
+    }
+
+    requestAnimationFrame(tick);
+  }
+
+  function triggerCounters(slideEl){
+    slideEl.querySelectorAll("[data-count]").forEach(animateCounter);
+  }
+
+  function updateNotes(slide, index){
+    notesTitle.textContent = `Slide ${String(index + 1).padStart(2, "0")} - ${slide.plainTitle}`;
+    notesBody.textContent = slide.note;
+  }
+
+  function toggleNotes(force){
+    state.notesOpen = typeof force === "boolean" ? force : !state.notesOpen;
+    notesPanel.classList.toggle("is-open", state.notesOpen);
+    notesToggle.setAttribute("aria-expanded", String(state.notesOpen));
+  }
+
+  function setSlide(nextIndex, options){
+    const config = options || {};
+    if(nextIndex < 0 || nextIndex >= slides.length || nextIndex === state.index) return;
+
+    const slide = slides[nextIndex];
+    state.index = nextIndex;
+
+    slideEls.forEach((element, idx) => {
+      const active = idx === nextIndex;
+      element.classList.toggle("is-active", active);
+      element.setAttribute("aria-hidden", String(!active));
+    });
+
+    railButtons.forEach((button, idx) => {
+      const active = idx === nextIndex;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-current", active ? "true" : "false");
+    });
+
+    const progressRatio = slides.length === 1 ? 1 : (nextIndex + 1) / slides.length;
+
+    currentSlideEl.textContent = String(nextIndex + 1).padStart(2, "0");
+    progressPercentEl.textContent = `${Math.round(progressRatio * 100)}%`;
+    progressTitleEl.textContent = slide.plainTitle;
+    progressChapterEl.textContent = slide.chapter;
+    progressBar.style.width = `${progressRatio * 100}%`;
+    progressPanelFill.style.width = `${progressRatio * 100}%`;
+    updateNotes(slide, nextIndex);
+    applyTheme(slide);
+    triggerCounters(slideEls[nextIndex]);
+    queueFitSlides();
+    document.title = `${slide.plainTitle} | NIT Mizoram Deck`;
+
+    if(config.updateHash !== false){
+      history.replaceState(null, "", `#${slide.id}`);
+    }
+  }
+
+  function nextSlide(){
+    setSlide(state.index + 1);
+  }
+
+  function previousSlide(){
+    setSlide(state.index - 1);
+  }
+
+  railEl.addEventListener("click", (event) => {
+    const button = event.target.closest(".rail__button");
+    if(!button) return;
+    setSlide(Number(button.dataset.index));
+  });
+
+  notesToggle.addEventListener("click", () => toggleNotes());
+
+  document.addEventListener("keydown", (event) => {
+    const key = event.key;
+    if(key === "ArrowRight" || key === "PageDown" || key === " " || key === "Spacebar"){
+      event.preventDefault();
+      nextSlide();
+      return;
+    }
+    if(key === "ArrowLeft" || key === "PageUp"){
+      event.preventDefault();
+      previousSlide();
+      return;
+    }
+    if(key === "Home"){
+      event.preventDefault();
+      setSlide(0);
+      return;
+    }
+    if(key === "End"){
+      event.preventDefault();
+      setSlide(slides.length - 1);
+      return;
+    }
+    if(key === "Escape"){
+      toggleNotes(false);
+      return;
+    }
+    if(key.toLowerCase() === "n"){
+      event.preventDefault();
+      toggleNotes();
+    }
+  });
+
+  document.addEventListener("wheel", (event) => {
+    if(state.notesOpen && notesPanel.matches(":hover")) return;
+    if(Math.abs(event.deltaY) < 24) return;
+
+    event.preventDefault();
+    if(state.wheelLocked) return;
+
+    state.wheelLocked = true;
+    if(event.deltaY > 0) nextSlide();
+    else previousSlide();
+
+    window.setTimeout(() => {
+      state.wheelLocked = false;
+    }, 650);
+  }, { passive:false });
+
+  document.addEventListener("touchstart", (event) => {
+    const touch = event.touches[0];
+    state.touchX = touch.clientX;
+    state.touchY = touch.clientY;
+  }, { passive:true });
+
+  document.addEventListener("touchend", (event) => {
+    if(!state.touchX && !state.touchY) return;
+
+    const touch = event.changedTouches[0];
+    const deltaX = touch.clientX - state.touchX;
+    const deltaY = touch.clientY - state.touchY;
+
+    if(Math.abs(deltaX) > 48 && Math.abs(deltaX) > Math.abs(deltaY)){
+      if(deltaX < 0) nextSlide();
+      else previousSlide();
+    }
+
+    state.touchX = 0;
+    state.touchY = 0;
+  }, { passive:true });
+
+  window.addEventListener("resize", queueFitSlides);
+  window.addEventListener("load", queueFitSlides);
+  if(document.fonts && document.fonts.ready){
+    document.fonts.ready.then(queueFitSlides);
+  }
+
+  const initialHash = window.location.hash.slice(1);
+  const initialIndex = slides.findIndex((slide) => slide.id === initialHash);
+  setSlide(initialIndex >= 0 ? initialIndex : 0, { updateHash:false });
+})();
+</script>
+</body>
+</html>
